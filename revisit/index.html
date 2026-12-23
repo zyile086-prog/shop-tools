@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>回客本</title>
+<meta name="claude:search" content="顧客回訪提醒示範，莓紅色底。所有客人排在同一張時間表上，圓點是來過的日子，空心圈是照平常習慣該回來的日子，晚了幾天會畫成一條線。點客人可以看來店紀錄和喜好、記錄今天來店、約下次時間，並產生可複製的邀約訊息。有美容、美甲美睫、髮廊、寵物美容版本，資料是範例。類似顧客管理、回訪名單、CRM。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--num:"Barlow Condensed","Arial Narrow","Noto Sans TC",sans-serif;
+--field:light-dark(#84234c,#451529);--fs:#ffd3e2;--paper:light-dark(#fff,#1b1518);--sheet:light-dark(#fff,#291f24);--ink:light-dark(#271820,#f6ebf0);--soft:light-dark(#6f5b64,#b9a4ad);
+--rule:light-dark(#e6d9de,#463540);--acc:light-dark(#84234c,#ff9cc0);--btn:light-dark(#84234c,#a83a67);--mark:light-dark(#ffe25c,#6a5700);--tint:light-dark(#faf1f4,#33262c);--late:light-dark(#d8431f,#ff8a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+button{background:none;border:0;padding:0;cursor:pointer;min-height:44px;text-align:inherit}
+:focus-visible{outline:3px solid light-dark(#f0a400,#ffc83d);outline-offset:2px}
+.n{font-family:var(--num);font-weight:600;font-variant-numeric:tabular-nums}
+.field{background:var(--field);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--fs)}
+.bar button{padding:0 4px;color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.link{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.owe{background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%);padding:0 3px;color:var(--ink)}
+.foot{font-size:14px;color:var(--soft);margin-top:28px}
+.foot select{display:block;width:100%;max-width:300px;margin:6px 0;min-height:44px;border:1px solid var(--rule);border-radius:4px;background:var(--sheet);color:var(--ink);padding:0 8px;font-size:16px}
+.big{background:var(--btn);color:#fff;border-radius:4px;font-weight:700;text-align:center;padding:0 12px;min-height:48px}
+.alt{border:1px solid var(--rule);border-radius:4px;text-align:center;min-height:48px;padding:0 10px;font-weight:500;background:var(--sheet);color:var(--ink)}
+.alt:hover{border-color:var(--acc)}
+h3{font-size:15px;font-weight:700;margin:20px 0 4px}
+textarea,.f input,.f select{width:100%;border:1px solid var(--soft);border-radius:4px;background:var(--sheet);padding:9px 11px;min-height:46px}
+textarea{line-height:1.6;resize:vertical;display:block}
+#scrim,#card{display:none}
+#card.open{display:block;position:fixed;z-index:3;inset:0 0 0 auto;width:min(100%,460px);overflow:auto;background:var(--paper);padding:4px 16px 40px;overscroll-behavior:contain}
+#card.open~#scrim{display:block;position:fixed;inset:0;z-index:2;background:#0009}
+.cbar{display:flex;justify-content:space-between}
+dialog{width:min(460px,100%);max-width:none;max-height:92dvh;margin:auto auto 0;border:0;border-radius:10px 10px 0 0;padding:20px 16px max(20px,env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0009}
+@media(min-width:600px){dialog{margin:auto;border-radius:6px;padding:24px}}
+dialog h2{font-size:21px;line-height:1.3;margin-bottom:12px}
+.f label{display:block;font-size:15px;font-weight:500;margin-bottom:12px}
+.f label input,.f label select{margin-top:4px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f .ck{display:flex;align-items:center;gap:10px;min-height:44px}.f .ck input{width:22px;min-height:22px;margin:0;accent-color:var(--btn)}
+.end{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:16px}
+.kinds{display:flex;gap:20px;border-bottom:1px solid var(--rule);margin-bottom:12px}
+.kinds button{border-bottom:3px solid transparent;color:var(--soft)}.kinds [aria-pressed=true]{border-color:var(--acc);color:var(--ink);font-weight:700}
+.hint{color:var(--soft);font-size:15px;margin-bottom:12px}
+#toast{position:fixed;z-index:5;inset:auto 12px max(12px,env(safe-area-inset-bottom));margin:auto;max-width:430px;background:#1a1d22;color:#fff;border-radius:4px;padding:2px 4px 2px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;box-shadow:0 0 0 1px #ffffff40}
+#toast button{color:#ffe25c;font-weight:700;padding:0 12px;flex:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.field{padding:10px 16px 18px}h1{font-size:32px;line-height:1.2;margin-top:12px}.field p{color:var(--fs);max-width:32em}
+#main{padding:0 16px 32px;--c1:88px;--c3:62px}
+#find{width:100%;border:0;border-bottom:1px solid var(--rule);min-height:50px;padding:0 0 0 28px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23907a84' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.500' cy='8.500' r='6'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E") 0 50% no-repeat}
+#find::placeholder{color:var(--soft);opacity:1}
+.axis,.row{display:grid;grid-template-columns:var(--c1) 1fr var(--c3);gap:10px;align-items:center;width:100%}
+.axis{height:34px;font-size:13px;color:var(--soft)}.axis div{position:relative;height:20px}.axis span{position:absolute;white-space:nowrap;padding-left:4px}.axis .td{transform:translateX(-50%);padding:0 5px;color:#fff;background:var(--btn);border-radius:2px;font-weight:700}
+h2.g{font-size:15px;padding:16px 0 6px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between}h2.g .n{font-size:18px}
+.row{min-height:62px;border-bottom:1px solid var(--rule)}.row:hover b{color:var(--acc)}
+.row b{display:block;line-height:1.3;overflow-wrap:anywhere}.row small{display:block;font-size:13px;color:var(--soft);line-height:1.35}
+.tl{position:relative;height:61px;background:linear-gradient(90deg,transparent 74.07%,var(--tint) 0)}
+.tl i,.tl u,.tl s,.tl em{position:absolute;display:block}.tl .mo{top:0;bottom:0;width:1px;background:var(--rule)}.tl .now{top:0;bottom:0;width:2px;margin-left:-1px;background:var(--btn)}
+.tl .v{width:11px;height:11px;border-radius:50%;background:var(--ink);top:25px;margin-left:-5.5px}.tl .d{width:15px;height:15px;border-radius:50%;border:2.5px solid var(--late);background:var(--paper);top:23px;margin-left:-7.5px}.tl .d.ok{border-color:var(--soft)}
+.tl .l{height:4px;background:var(--late);top:28.5px}.tl .k{height:1.5px;background:var(--soft);top:30px;opacity:.6}
+.tl .bk{width:14px;height:14px;background:var(--btn);top:24px;margin-left:-7px;border-radius:2px}
+.st{text-align:right;font-size:14px;line-height:1.2;color:var(--soft)}.st{white-space:nowrap}.st .n{font-size:27px;line-height:1;color:var(--ink)}.st.late,.st.late .n{color:var(--late)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);padding-top:12px}.key span{display:flex;align-items:center;gap:6px}.key i{width:11px;height:11px;border-radius:50%;background:var(--ink)}.key .r{background:none;border:2.5px solid var(--late);width:14px;height:14px}.key .b{background:var(--btn);border-radius:2px;width:13px;height:13px}
+.top h2{font-size:28px;line-height:1.25;overflow-wrap:anywhere}.top p{color:var(--soft)}
+.say{font-size:20px;line-height:1.5;margin:14px 0;padding:12px 14px;background:var(--tint);border-radius:4px}.say b{color:var(--late)}
+.does{display:grid;grid-template-columns:1fr 1fr;gap:8px}.does .big{grid-column:1/-1}
+.vis li{display:grid;grid-template-columns:100px 1fr auto;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}.vis .n{font-size:18px;white-space:nowrap}.vis small{font-size:14px;color:var(--soft)}
+.dl{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:640px){#main{--c1:150px;--c3:90px}.field,#main{padding-inline:28px}}
+@media(min-width:1000px){body{display:grid;grid-template-columns:1fr 420px;grid-template-rows:auto 1fr;height:100dvh}.field{grid-column:1/-1}#main{overflow:auto}
+ #card,#card.open{display:block;position:static;width:auto;overflow:auto;padding:20px 28px 40px;background:var(--paper);border-left:1px solid var(--rule)}#card.open~#scrim{display:none}.back{visibility:hidden}.row.sel{background:var(--tint)}}
+</style>
+</head>
+<body>
+<header class="field"><div class="bar"><span id="shop"></span><button data-a="add">新增客人</button></div><h1 id="h"></h1><p id="hp"></p></header>
+<main id="main"><input id="find" type="search" autocomplete="off" placeholder="找客人" aria-label="找客人"><div id="list"></div>
+<div class="foot"><p>名單都是示範資料，重新整理就會還原。</p><label>換成其他行業看看<select id="ind"></select></label></div></main>
+<aside id="card" aria-label="客人資料"></aside><div id="scrim" data-a="shut"></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button data-a="undo" id="ub">復原</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const WD='日一二三四五六',p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const iso=(ago=0)=>{const d=new Date();d.setDate(d.getDate()-ago);return ymd(d)};
+const at=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const md=s=>{const d=at(s);return d.getMonth()+1+'/'+d.getDate()},mdw=s=>md(s)+'（'+WD[at(s).getDay()]+'）';
+const gap=s=>Math.round((at(iso())-at(s))/864e5);
+const num=x=>Math.max(0,Number(x)||0),c3=n=>Math.round(n).toLocaleString('en-US'),nt=n=>c3(n)+' 元',sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+let S,cur=null,old=null,timer,ret=null;
+const save=()=>old=JSON.stringify(S);
+function toast(t,u=true){$('tt').textContent=t;$('ub').hidden=!u;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,6000)}
+function pop(h){$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+const close=()=>{if($('dlg').open)$('dlg').close()};
+const shut=()=>{const c=$('card');if(!c?.classList.contains('open'))return;c.classList.remove('open');document.body.style.overflow='';[...document.querySelectorAll('[data-a=card]')].find(b=>b.dataset.id==ret)?.focus({preventScroll:true})};
+const openCard=()=>{ret=cur.id;if(!matchMedia('(min-width:1000px)').matches){$('card').classList.add('open');$('card').scrollTop=0;document.body.style.overflow='hidden';$('card').querySelector('.back').focus()}};
+const end=t=>`<div class="end"><button type="button" class="alt" data-a="close">取消</button><button class="big">${t}</button></div>`;
+const form=(k,t,b,go)=>pop(`<h2 id="dt">${t}</h2><form class="f" data-k="${k}">${b}${end(go)}</form>`);
+const talk=(t,ks,k,body)=>pop(`<h2 id="dt">${t}</h2>${ks?`<div class="kinds">${Object.entries(ks).map(([a,b])=>`<button data-a="kind" data-k="${a}" aria-pressed="${a==k}">${b}</button>`).join('')}</div>`:''}<textarea id="body" rows="9" aria-label="訊息內容">${esc(body)}</textarea><div class="end"><button class="alt" data-a="close">關閉</button><button class="big" data-a="copy">複製</button></div>`);
+const acts={close,shut,undo:()=>{if(old)S=JSON.parse(old);old=null;$('toast').hidden=true;draw()},
+ copy:async b=>{try{await navigator.clipboard.writeText($('body').value);b.textContent='已複製'}catch{$('body').focus();$('body').select();b.textContent='已選取，請長按複製'}}},subs={};
+const keep=f=>{const e=document.activeElement?.closest?.('[data-a]'),k=e&&[e.dataset.a,e.dataset.id,e.dataset.k];f();if(k&&!$('dlg').open)[...document.querySelectorAll(`[data-a="${k[0]}"]`)].find(b=>b.dataset.id==k[1]&&b.dataset.k==k[2])?.focus({preventScroll:true})};
+document.addEventListener('click',e=>{if(e.target==$('dlg'))return close();const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.dataset.id&&S.list)cur=S.list.find(x=>x.id==b.dataset.id);acts[b.dataset.a](b)});
+document.addEventListener('submit',e=>{e.preventDefault();if(!subs[e.target.dataset.k](e))close()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('dlg').open)shut()});
+/* 名單：名字, 稱呼, 項目, 每次金額, 方案總次數(0 單次), 剩餘, 幾天前來過(舊到新), 已約(幾天後), 備註 */
+const V={
+beauty:{n:'美容、SPA',shop:'若水美容',t:'保濕護膚',list:[['林雅婷','雅婷','保濕護膚',1500,10,4,[118,96,75,53],0,'對薰衣草過敏。喜歡下午兩點以後。'],['陳思穎','思穎','全身舒壓',1800,0,0,[110,81,50],0,'生日 1 月。'],['周佳蓉','佳蓉','臉部清潔',1200,10,1,[88,67,45,24,3],0,'剩最後一次，下次來談續購。'],['許淑芬','淑芬姐','肩頸舒緩',1200,5,2,[92,60,29],0,'右肩開過刀，力道放輕。'],['蔡欣怡','欣怡','背部護理',1600,8,6,[68,40,12],0,''],['郭美玲','美玲','保濕護膚',1500,0,0,[64],0,'朋友介紹來的。'],['何宜庭','宜庭','臉部清潔',1200,0,0,[83,55,26],2,'']]},
+nail:{n:'美甲、美睫',shop:'安安美甲',t:'單色凝膠',list:[['曾筱涵','筱涵','自然款嫁接',1200,5,2,[112,84,55],0,'喜歡 C 捲 11 mm。'],['劉子瑄','子瑄','單色凝膠',900,0,0,[115,87,60,46],0,'裸粉、短方圓。右手食指容易斷。'],['何宜庭','宜庭','手部保養',800,10,1,[74,53,31,10],0,''],['邱怡萱','怡萱','睫毛補接',700,5,3,[67,45,23],0,'左眼容易流眼淚。'],['簡嘉玲','嘉玲','足部凝膠',1300,0,0,[71],0,''],['高郁雯','郁雯','造型凝膠',1500,0,0,[86,57,27],3,'尾牙要跳色，有傳參考圖。']]},
+hair:{n:'髮廊',shop:'巷口髮廊',t:'剪髮',list:[['王俊傑','王先生','剪髮',600,0,0,[117,88,60],0,'兩側推 6 mm，上面留長。'],['李佩珊','佩珊','染髮',2200,0,0,[119,61],0,'7 度冷棕，頭皮敏感要隔離。'],['張雅雯','雅雯','護髮',1200,6,1,[80,59,37,16],0,''],['陳冠宇','冠宇','剪髮',600,0,0,[89,59,28],0,'趕時間，不用吹造型。'],['林子晴','子晴','燙髮',2800,0,0,[96],0,'髮尾有漂過。'],['吳建志','吳大哥','剪髮',600,10,7,[50,26,2],0,'']]},
+pet:{n:'寵物美容',shop:'毛毛狗美容',t:'小型犬洗澡',list:[['Lucky（柯基）','Lucky 媽媽','中型犬洗澡',800,10,3,[99,85,71,56,42],0,'怕吹風機，先開小風。'],['麻糬（貴賓）','麻糬爸爸','小型犬洗澡',650,0,0,[90,69,47],0,'耳朵容易發炎。'],['Coco（貴賓）','Coco 媽媽','小型犬大美容',1500,5,1,[104,63,21],0,'剪泰迪熊頭。'],['阿福（柴犬）','阿福姐姐','中型犬洗澡',800,5,3,[55,34,13],0,'剪指甲要兩個人。'],['豆豆（馬爾濟斯）','豆豆媽媽','小型犬洗澡',600,10,8,[33,19,5],0,''],['布丁（黃金）','布丁爸爸','大型犬洗澡',1200,0,0,[58],0,'']]}};
+const pick=()=>{const k=location.hash.slice(1);return Object.hasOwn(V,k)?k:'beauty'};
+let key=pick(),v=V[key],sel=0;
+const seed=()=>({next:50,list:v.list.map(([n,who,t,m,all,left,a,b,note],i)=>({id:i+1,n,who,t,m,all,left,v:a.map(x=>({d:iso(x),t,m})),b:b?iso(-b):'',c:'',note}))});
+const last=x=>gap(x.v.at(-1).d),avg=x=>x.v.length>1?Math.max(1,Math.round((gap(x.v[0].d)-last(x))/(x.v.length-1))):30,late=x=>last(x)-avg(x);
+const rank=x=>late(x)-(x.v.length<2?25:0);
+const booked=x=>x.b&&x.b>=iso(),told=x=>x.c&&gap(x.c)<7;
+const grp=x=>booked(x)?3:told(x)?2:late(x)>=3?0:late(x)>=-10?1:4;
+const G=['該聯絡了','差不多要回來了','聯絡過，等回覆','已經約好','還早'],P=a=>(100-a)/135*100;
+function draw(){keep(()=>{
+ $('shop').textContent=v.shop;const L=S.list,g=L.filter(x=>!grp(x)),q=$('find').value.trim().toLowerCase();
+ $('h').textContent=g.length?`${g.length} 位${key=='pet'?'毛孩':'客人'}該回來了`:'該聯絡的都聯絡了';
+ $('hp').textContent=g.length?`照每個人平常的間隔算，拖最久的排在最前面。`:'其他人都還在平常的時間內。';
+ const mo=[];for(let a=100;a>=-35;a--){const d=at(iso(a));if(d.getDate()==1)mo.push([P(a),d.getMonth()+1])}
+ const show=L.filter(x=>(x.n+x.who+x.t).toLowerCase().includes(q)).sort((a,b)=>rank(b)-rank(a));
+ if(!L.some(x=>x.id==sel))sel=[...L].sort((a,b)=>grp(a)-grp(b)||rank(b)-rank(a))[0]?.id;
+ $('list').innerHTML=(show.length?`<div class="axis" aria-hidden="true"><i></i><div>${mo.filter(m=>Math.abs(m[0]-P(0))>(innerWidth<640?30:9)&&m[0]<88).map(m=>`<span style="left:${m[0]}%">${m[1]}月</span>`).join('')}<span class="td" style="left:${P(0)}%">今天</span></div><i></i></div>`:`<p style="padding:24px 0">${q?`找不到「${esc(q)}」。`:'還沒有客人。'}</p>`)+G.map((t,k)=>{const r=show.filter(x=>grp(x)==k);return r.length?`<h2 class="g">${t}<span class="n">${r.length}</span></h2>`+r.map(x=>row(x,mo)).join(''):''}).join('')+(show.length?`<div class="key"><span><i></i>來過</span><span><i class="r"></i>平常該回來的日子</span><span><i class="b"></i>已約好</span></div>`:'');
+ card()})}
+function row(x,mo){const l=late(x),d=P(Math.max(-35,Math.min(100,l))),vs=x.v.filter(y=>gap(y.d)<=100),k=grp(x),f=P(Math.min(100,gap(vs[0]?.d||x.v.at(-1).d)));
+ return `<button class="row${x.id==sel?' sel':''}" data-a="card" data-id="${x.id}" aria-label="${esc(x.n)}，上次 ${last(x)} 天前，${l>0?`晚 ${l} 天`:`${-l} 天後`}"><span><b>${esc(x.n).replace(/（.*）/,'<span style="display:inline-block">$&</span>')}</b><small>${esc(x.t)}</small></span><span class="tl">${mo.map(m=>`<s class="mo" style="left:${m[0]}%"></s>`).join('')}<em class="now" style="left:${P(0)}%"></em><u class="k" style="left:${f}%;width:${Math.max(0,P(last(x))-f)}%"></u>${booked(x)?`<i class="bk" style="left:${P(Math.max(-35,gap(x.b)))}%"></i>`:`${l>0?`<u class="l" style="left:${d}%;width:${P(0)-d}%"></u>`:''}<i class="d${l>=3?'':' ok'}" style="left:${Math.min(97,d)}%"></i>`}${vs.map(y=>`<i class="v" style="left:${Math.max(2,P(gap(y.d)))}%"></i>`).join('')}</span>
+ <span class="st${k?'':' late'}">${k==3?`約好了<br><span class="n">${md(x.b)}</span>`:k==2?`聯絡過<br><span class="n">${md(x.c)}</span>`:l>0?`晚了<br><span class="n">${l}</span> 天`:l==0?'就是<br><span class="n">今天</span>':`還有<br><span class="n">${-l}</span> 天`}</span></button>`}
+function card(){const x=S.list.find(y=>y.id==sel);if(!x)return $('card').innerHTML='';const l=late(x),a=`data-id="${x.id}"`;
+ $('card').innerHTML=`<div class="cbar"><button class="back link" data-a="shut">返回</button><button class="link" data-a="edit" ${a}>編輯資料</button></div><div class="top"><h2>${esc(x.n)}</h2><p>${esc(x.t)}，每次 ${nt(x.m)}</p></div>
+ <p class="say">${last(x)?`上次來是 ${last(x)} 天前。`:'今天來過了。'}${x.v.length>1?`平常大約 ${avg(x)} 天來一次`:'只來過一次，先當作 30 天'}${booked(x)?`，已經約 ${mdw(x.b)}。`:l>=3?`，<b>晚了 ${l} 天</b>。`:l<0?`，大概 ${mdw(iso(l))} 會想再來。`:'，差不多就是這幾天。'}</p>
+ <div class="does">${grp(x)==3?`<button class="big" data-a="visit" ${a}>今天來了</button><button class="alt" data-a="msg" ${a}>寫訊息</button>`:`<button class="big" data-a="msg" ${a}>寫邀約</button><button class="alt" data-a="visit" ${a}>今天來了</button>`}<button class="alt" data-a="book" ${a}>${booked(x)?'改時間':'約下次'}</button></div>
+ ${x.all?`<div class="dl" style="margin-top:14px"><span>方案</span><span>${x.all} 次，剩 <b>${x.left}</b> 次</span></div>`:'<div style="height:6px"></div>'}<div class="dl"><span>這段時間來了</span><span>${x.v.length} 次，共 ${nt(sum(x.v,y=>y.m))}</span></div>
+ <h3><label for="note">喜好和注意事項</label></h3><textarea id="note" rows="3" maxlength="300" placeholder="只有自己看得到">${esc(x.note)}</textarea>
+ <h3>來店紀錄</h3><ul class="vis">${[...x.v].reverse().map((y,i,r)=>`<li><span class="n">${mdw(y.d)}</span><span>${esc(y.t)}${r[i+1]?` <small>隔 ${gap(r[i+1].d)-gap(y.d)} 天</small>`:''}</span><span class="n">${c3(y.m)}</span></li>`).join('')}</ul>`}
+const two=()=>[3,5].map(n=>mdw(iso(-n))).join('或');
+const pet=()=>key=='pet',nm=x=>pet()?x.n.replace(/（.*/,'').replace(/([a-z])$/i,'$1 '):'';
+const text={
+ come:x=>`${x.who}您好，我是${v.shop}。${last(x)?`${nm(x)}上次來${x.t}是 ${md(x.v.at(-1).d)}，差不多可以再約了。`:`今天謝謝${nm(x)?`${nm(x).trim()} 和`:''}您過來，要不要先把下次時間留起來？`}\n${two()}都還有空，您看哪天方便？`,
+ pack:x=>`${x.who}您好，我是${v.shop}。${nm(x)||'您'}的${x.t}方案還剩 ${x.left} 次，提醒您一下，怕您忘記了。\n${two()}還有空，要幫您留時間嗎？`,
+ sure:x=>`${x.who}您好，跟您確認 ${nm(x)?nm(x).trim()+' ':''}${mdw(x.b)}的${x.t}，到時候見。\n如果要改時間，提前一天跟我說就可以，謝謝您。`};
+function msg(x,k){cur=x;talk(`傳給${esc(x.who)}`,{...(booked(x)?{sure:'確認預約'}:{}),come:'約回來',...(x.all&&x.left?{pack:'提醒剩餘次數'}:{})},k,text[k](x));$('dlg').insertAdjacentHTML('beforeend','<button class="link" data-a="told" style="margin-top:8px">傳了，記成已聯絡</button>')}
+const person=x=>`<div class="two"><label>名字<input id="fn" required maxlength="16" autocomplete="off" value="${esc(x.n||'')}"></label><label>訊息稱呼<input id="fw" maxlength="16" autocomplete="off" placeholder="可不填" value="${esc(x.who||'')}"></label></div><div class="two"><label>項目<input id="ft" required maxlength="16" autocomplete="off" placeholder="例如：${v.t}" value="${esc(x.t||'')}"></label><label>每次金額（元）<input id="fm" type="number" inputmode="numeric" min="0" max="999999" required value="${x.m??''}"></label></div><div class="two"><label>方案次數<input id="fa" type="number" inputmode="numeric" min="0" max="99" placeholder="沒有就空著" value="${x.all||''}"></label><label>還剩幾次<input id="fl" type="number" inputmode="numeric" min="0" max="99" value="${x.all?x.left:''}"></label></div>`;
+const read=()=>{const n=$('fn').value.trim(),all=num($('fa').value);return{n,who:$('fw').value.trim()||n,t:$('ft').value.trim(),m:num($('fm').value),all,left:$('fl').value===''?all:Math.min(all,num($('fl').value))}};
+Object.assign(acts,{
+ card:()=>{sel=cur.id;draw();openCard()},
+ msg:()=>msg(cur,booked(cur)?'sure':'come'),kind:b=>msg(cur,b.dataset.k),
+ told:()=>{save();cur.c=iso();close();draw();toast(`${cur.n}已聯絡`)},
+ visit:()=>{if(!last(cur))return toast(`${cur.n}今天已經記過了`,false);save();cur.v.push({d:iso(),t:cur.t,m:cur.m});cur.b=cur.c='';const u=cur.all&&cur.left;if(u)cur.left--;sel=cur.id;draw();toast(`${cur.n}今天來了${u?`，方案剩 ${cur.left} 次`:''}`)},
+ book:()=>form('book',`約${esc(cur.n)}下次時間`,`<label>日期<input id="fd" type="date" required min="${iso()}" value="${booked(cur)?cur.b:iso(-Math.max(3,-late(cur)))}"></label>${booked(cur)?'<button type="button" class="link" data-a="unbook">取消這個預約</button>':''}`,'約好了'),
+ unbook:()=>{save();cur.b='';close();draw();toast('已取消預約')},
+ add:()=>form('add','新增客人',person({})+`<label>上次來店<input id="fd" type="date" required max="${iso()}" value="${iso()}"></label>`,'新增'),
+ edit:()=>form('edit','編輯資料',person(cur)+'<button type="button" class="link" data-a="del">刪除這位客人</button>','儲存'),
+ del:()=>{save();const n=cur.n;S.list=S.list.filter(x=>x!=cur);close();shut();draw();toast(`已刪除${n}`)}});
+Object.assign(subs,{
+ book:()=>{save();cur.b=$('fd').value;draw();toast(`${cur.n}約在 ${mdw(cur.b)}`)},
+ add:()=>{const r=read();if(!r.n||!r.t)return 1;save();sel=S.next++;S.list.push({...r,id:sel,v:[{d:$('fd').value,t:r.t,m:r.m}],b:'',c:'',note:''});$('find').value='';draw();toast(`已新增${r.n}`)},
+ edit:()=>{const r=read();if(!r.n||!r.t)return 1;save();Object.assign(cur,r);draw();toast('已儲存')}});
+document.addEventListener('input',e=>{if(e.target.id=='find')draw();if(e.target.id=='note')S.list.find(x=>x.id==sel).note=e.target.value});
+const load=()=>{key=pick();v=V[key];S=seed();sel=0;old=null;$('find').value='';$('toast').hidden=true;close();shut();$('ind').innerHTML=Object.entries(V).map(([k,x])=>`<option value="${k}"${k==key?' selected':''}>${x.n}</option>`).join('')};
+$('ind').addEventListener('change',e=>location.hash=e.target.value);
+addEventListener('hashchange',()=>{if(pick()==key)return;load();draw();scrollTo(0,0)});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:2,S,key,sel}));
+const start=d=>{load();if(d?.v==2&&d.key==key){S=d.S;sel=d.sel}draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
