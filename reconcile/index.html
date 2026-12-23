@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>對帳本</title>
-<meta name="claude:search" content="網拍與小店的對帳示範，天空藍底。放進訂單表和入帳表（CSV 或 Excel），用訂單編號配對，列出沒入帳、金額不對、重複入帳、退款沒扣的交易。最上面是對不上的筆數和少收、多收的金額，下面一筆一根長條，有問題的是紅色。檔案只在瀏覽器裡處理，預設資料是範例。另一個分頁把進貨、手續費、運費、廣告、包材等花費自動分類，畫成圓餅圖。類似金流對帳、支出分類、核帳、帳務比對工具。">
+<meta name="claude:search" content="網拍與小店的對帳示範，白底深藍字，像財務報表。放進訂單表和入帳表（CSV 或 Excel），用訂單編號配對，列出沒入帳、金額不對、重複入帳、退款沒扣的交易。最上面是對不上的筆數和少收、多收的金額，下面是逐筆長條圖和明細表，有問題的標成紅色。檔案只在瀏覽器裡處理，預設資料是範例。另一個分頁把進貨、手續費、運費、廣告、包材等花費自動分類，畫成圓餅圖。類似金流對帳、支出分類、核帳、帳務比對工具。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--num:"Barlow Condensed","Arial Narrow","Noto Sans TC",sans-serif;
---field:light-dark(#5db8ea,#0f3a55);--on:light-dark(#0d2233,#e6f4fd);--fs:light-dark(#163a55,#a9d3ec);--paper:light-dark(#fff,#12181d);--sheet:light-dark(#fff,#1c242b);--ink:light-dark(#10212e,#e8f0f5);--soft:light-dark(#536674,#9fb1bd);
---rule:light-dark(#d3dee6,#33404a);--acc:light-dark(#0b5c8f,#7fcbf5);--btn:light-dark(#0b5c8f,#17699b);--mark:light-dark(#ffe25c,#6a5700);--tint:light-dark(#eef6fb,#1f2b34);--red:light-dark(#c92a16,#ff8068);--bad:light-dark(#c92a16,#ff6a4f);--c0:light-dark(#257de0,#338ced);--c1:light-dark(#f47230,#e76624);--c2:light-dark(#00b894,#00a888);--c3:light-dark(#f2a600,#d28e05);--c4:light-dark(#ee7fac,#e24d8b);--c5:light-dark(#8896a0,#7d8b96)}
+--num:"IBM Plex Sans","Noto Sans TC",sans-serif;--paper:light-dark(#fff,#13171c);--sheet:light-dark(#fff,#1b2027);--ink:light-dark(#16202b,#e7ebef);--soft:light-dark(#55616e,#a0abb6);
+--rule:light-dark(#dde2e7,#303842);--acc:light-dark(#1d4468,#93c1ea);--btn:light-dark(#1d4468,#2a5f8f);--mark:light-dark(#ffe25c,#6a5700);--tint:light-dark(#f4f6f8,#1b2128);--red:light-dark(#b3261e,#ff8a7d);--bad:light-dark(#c23a30,#ec6a5e);--bar:light-dark(#8fa3b5,#5d7185);--c0:light-dark(#257de0,#338ced);--c1:light-dark(#f47230,#e76624);--c2:light-dark(#00b894,#00a888);--c3:light-dark(#f2a600,#d28e05);--c4:light-dark(#ee7fac,#e24d8b);--c5:light-dark(#8896a0,#7d8b96)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -52,46 +52,53 @@ dialog h2{font-size:21px;line-height:1.3;margin-bottom:12px}
 #toast{position:fixed;z-index:5;inset:auto 12px max(12px,env(safe-area-inset-bottom));margin:auto;max-width:430px;background:#1a1d22;color:#fff;border-radius:4px;padding:2px 4px 2px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;box-shadow:0 0 0 1px #ffffff40}
 #toast button{color:#ffe25c;font-weight:700;padding:0 12px;flex:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.field{color:var(--on);padding:10px 16px 0}.in{max-width:1180px;margin:auto}
-.bar button{color:var(--on)}
-.field h1{font-size:36px;line-height:1.15;margin-top:12px}.field h1 .n{font-size:64px;line-height:1;margin-right:4px}
-.nav{display:flex;gap:22px}.nav button{border-bottom:3px solid transparent;font-weight:500}.nav [aria-pressed=true]{border-color:var(--on);font-weight:700}
-.mon{min-height:44px;border:1px solid var(--on);border-radius:4px;background:transparent;padding:0 8px;font-size:16px;margin:8px 0 16px}.mon option{background:var(--sheet);color:var(--ink)}
-.pie{display:grid;gap:20px;padding-top:24px}.pie svg{display:block;width:min(100%,300px);margin:auto}.pie path,.pie circle{stroke:var(--paper);stroke-width:2;cursor:pointer}.pie text{font:600 17px var(--num);fill:#10212e;text-anchor:middle;dominant-baseline:central;pointer-events:none}.pie .dim{opacity:.28}
-.cat{display:grid;grid-template-columns:16px 1fr auto 48px;gap:0 10px;align-items:center;width:100%;min-height:50px;border-bottom:1px solid var(--rule)}.cat i{width:16px;height:16px;border-radius:3px}.cat b{font-weight:500}.cat .n{font-size:22px;text-align:right}.cat .p{font-size:16px;color:var(--soft)}.cat:hover,.cat[aria-pressed=true]{background:var(--tint)}.cat[aria-pressed=true] b{font-weight:700}
-.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-.pick{display:block;position:relative;line-height:46px;cursor:pointer}
-@media(min-width:900px){.pie{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}.pie svg{width:min(100%,380px)}}
-.gapx{display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px;font-weight:500;margin-top:4px}.gapx .n{font-size:24px}
-.cols{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:14px}
+.in{max-width:1180px;margin:auto}
+.topbar{border-bottom:1px solid var(--rule);padding:0 16px}.topbar .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+.brand{font-size:17px;font-weight:700;line-height:52px}.nav{display:flex;gap:20px;order:3;width:100%}.nav button{border-bottom:2px solid transparent;color:var(--soft);font-weight:500}.nav [aria-pressed=true]{border-color:var(--acc);color:var(--ink);font-weight:700}
+#go{margin-left:auto;font-size:15px;font-weight:500;color:var(--acc)}
+.head{padding:20px 16px 0}.head #who{font-size:14px;color:var(--soft)}
+.head h1{font-size:26px;line-height:1.3;font-weight:700}.head h1 .n{margin-right:4px}
+.head .sub{font-size:15px;color:var(--soft)}
+.fig{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}.fig div{padding:10px 0 11px}.fig div:nth-child(even){border-left:1px solid var(--rule);padding-left:16px}.fig div:nth-child(n+3){border-top:1px solid var(--rule)}
+.fig dt{font-size:14px;color:var(--soft)}.fig dd{margin:0;font-size:24px;line-height:1.3}.fig .x{color:var(--red)}
+.fig.three{grid-template-columns:5fr 5fr 3fr}.fig.three div:nth-child(n){border-top:0}.fig.three div:nth-child(n+2){border-left:1px solid var(--rule);padding-left:14px}
+.mon{display:block;min-height:44px;border:1px solid var(--soft);border-radius:4px;background:var(--sheet);color:var(--ink);padding:0 8px;font-size:16px;margin:12px 0 0}
+.cols{display:flex;align-items:flex-end;gap:3px;height:96px;margin-top:24px;border-bottom:1px solid var(--soft)}
 .cols i{flex:1;max-width:60px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.cols u{display:block;background:light-dark(#0d2233,#cfe9f8);opacity:.82}.cols s{display:block;background:var(--bad)}.cols .hole s{background:none;border:2px solid var(--bad);border-bottom:0}.cols .w u{background:none;border:1.5px dashed var(--on);border-bottom:0;opacity:.7}
-.key{font-size:14px;padding:8px 0 12px;color:var(--fs)}
+.cols u{display:block;background:var(--bar)}.cols s{display:block;background:var(--bad)}.cols .hole s{background:none;border:1.5px solid var(--bad);border-bottom:0}.cols .w u{background:none;border:1px dashed var(--soft);border-bottom:0}
+.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;padding:8px 0 4px;color:var(--soft)}.key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--bar)}.key .h{background:none;border:1.5px solid var(--bad)}.key .o{background:var(--bad)}.key .w{background:none;border:1px dashed var(--soft)}
 main{padding:0 16px 40px}
-.kinds{margin-top:8px;gap:18px}.kinds button{white-space:nowrap}
-.row{display:grid;grid-template-columns:1fr auto;gap:1px 12px;width:100%;padding:11px 0 12px;border-bottom:1px solid var(--rule);align-items:center}
-.row:hover b{color:var(--acc)}.row b{font-size:17px}.row small{display:block;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
-.row .r{text-align:right;font-size:14px;color:var(--soft);white-space:nowrap}.row .r .n{display:block;font-size:26px;line-height:1.1;color:var(--ink)}.row .r .n.x{color:var(--red)}
-.row.done{opacity:.55}.row.done b{text-decoration:line-through}
+.kinds{margin:12px 0 0;gap:20px}.kinds button{white-space:nowrap}.kinds [aria-pressed=true]{border-bottom-width:2px}
+.th{display:none}.c{display:none}
+.row{display:grid;grid-template-columns:1fr auto;gap:1px 12px;width:100%;padding:10px 0;border-bottom:1px solid var(--rule);align-items:center;font-size:15px}
+button.row:hover{background:var(--tint)}.row b{font-size:16px;font-weight:500}.row small{display:block;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.row .r{text-align:right;white-space:nowrap}.row .r .n{font-size:18px}.row .x{color:var(--red)}
+.row.done b,.row.done .n{color:var(--soft);text-decoration:line-through}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.act>*{flex:1 1 150px}
-.tip{background:var(--tint);border-radius:4px;padding:12px 14px;margin:12px 0;font-size:15px}.tip button{font-weight:700}
-h2.s{font-size:20px;margin:28px 0 4px}
-.slot{border:1.5px solid var(--rule);border-radius:4px;background:var(--sheet);padding:12px 14px;margin-top:12px}.slot.over{border-color:var(--acc);background:var(--tint)}
-.slot h3{margin:0;font-size:16px}.slot p{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
-.slot label.pick{display:block;position:relative;margin-top:8px;line-height:46px;cursor:pointer}.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.pick:focus-within{outline:3px solid light-dark(#f0a400,#ffc83d);outline-offset:2px}
-.map{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}.map label,.set label{font-size:14px;font-weight:500}
+.tip{border-left:3px solid var(--acc);background:var(--tint);padding:10px 14px;margin:16px 0 4px;font-size:15px}.tip button{font-weight:700}
+h2.s{font-size:18px;margin:28px 0 4px}
+.slot{border:1px solid var(--rule);border-radius:4px;background:var(--sheet);padding:12px 14px;margin-top:12px}.slot.over{border-color:var(--acc);background:var(--tint)}
+.slot h3{margin:0;font-size:16px}.slot p{font-size:14px;color:var(--soft);overflow-wrap:anywhere}.slot .pick{margin-top:8px}
+.pick{display:block;position:relative;line-height:46px;cursor:pointer}.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.pick:focus-within{outline:3px solid light-dark(#f0a400,#ffc83d);outline-offset:2px}
+.map,.set{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:12px}.map label,.set label{font-size:14px;font-weight:500}
 .map select,.set input,.set select{display:block;width:100%;min-height:44px;margin-top:2px;border:1px solid var(--soft);border-radius:4px;background:var(--sheet);color:var(--ink);padding:0 8px;font-size:16px;font-weight:400}
-.set{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:12px}
-.err{color:var(--red);font-weight:500}
-.calc{width:100%;border-collapse:collapse;margin:4px 0 12px}.calc td{padding:7px 0;border-bottom:1px solid var(--rule)}.calc td:last-child{text-align:right;font-size:20px}.calc .t td{border-bottom:2px solid var(--ink);font-weight:700}.calc .d td{color:var(--red);font-weight:700;border:0}.calc .d td:last-child{font-size:28px}
-@media(min-width:900px){.field{padding:14px 28px 0}main{padding:0 28px 48px}.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}.cols{height:210px;gap:5px}.field h1{font-size:44px}.field h1 .n{font-size:84px}}
+.err{color:var(--red)!important;font-weight:500}
+.pie{display:grid;gap:20px;padding-top:24px}.pie svg{display:block;width:min(100%,260px);margin:auto}.pie path,.pie circle{stroke:var(--paper);stroke-width:2;cursor:pointer}.pie text{font:600 16px var(--num);fill:#10212e;text-anchor:middle;dominant-baseline:central;pointer-events:none}.pie .dim{opacity:.28}
+.cat{display:grid;grid-template-columns:12px 1fr auto 48px;gap:0 10px;align-items:center;width:100%;min-height:46px;border-bottom:1px solid var(--rule)}.cat i{width:12px;height:12px;border-radius:2px}.cat b{font-weight:500}.cat .n{font-size:17px;text-align:right}.cat .p{font-size:15px;font-weight:400;color:var(--soft)}.cat:hover,.cat[aria-pressed=true]{background:var(--tint)}.cat[aria-pressed=true] b{font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.calc{width:100%;border-collapse:collapse;margin:4px 0 12px}.calc td{padding:8px 0;border-bottom:1px solid var(--rule)}.calc td:last-child{text-align:right;font-size:17px}.calc .t td{border-top:1px solid var(--ink);font-weight:700}.calc .d td{color:var(--red);font-weight:700;border:0}.calc .d td:last-child{font-size:22px}
+@media(min-width:900px){.topbar,.head{padding-inline:28px}.nav{order:0;width:auto}.nav button{min-height:56px}main{padding:0 28px 48px}.head{padding-top:28px}.head h1{font-size:30px}
+.fig{grid-template-columns:repeat(4,1fr)}.fig.three{grid-template-columns:repeat(3,1fr)}.fig div:nth-child(n){border-top:0;padding:14px 0 15px}.fig div:nth-child(n+2){border-left:1px solid var(--rule);padding-left:20px}.fig dd{font-size:30px}
+.cols{height:130px;gap:5px}.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;align-items:start}
+#list .row,.th{display:grid;grid-template-columns:minmax(96px,1.2fr) minmax(90px,1.2fr) 56px repeat(3,minmax(76px,1fr));gap:12px;padding-inline:8px}#list .row small{display:none}#list .c{display:block;overflow-wrap:anywhere}#list .c.n{font-weight:400}#list .n{text-align:right;font-size:16px!important}#list .row b{font-size:15px}
+.th{font-size:14px;color:var(--soft);padding-block:8px;border-bottom:1px solid var(--soft)}.th span:nth-child(n+4){text-align:right}
+.pie{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:center}.pie svg{width:min(100%,300px)}.act>*{flex:0 1 220px}}
 </style>
 </head>
 <body>
-<header class="field"><div class="in"><div class="bar"><span id="who"></span><button data-a="go" id="go">換成我的檔案</button></div>
-<nav class="nav" aria-label="分頁"><button data-a="view" data-k="rec">對帳</button><button data-a="view" data-k="exp">花費</button></nav>
-<div id="sum" aria-live="polite"></div><div class="cols" id="cols" aria-hidden="true"></div></div></header>
-<main><div class="in" id="exp" hidden></div><div class="in" id="rec"><div class="key" id="key" style="color:var(--soft)"></div><div class="wrap"><section aria-label="對帳結果"><div id="list"></div></section>
+<header class="topbar"><div class="in"><span class="brand">對帳本</span><nav class="nav" aria-label="分頁"><button data-a="view" data-k="rec">對帳</button><button data-a="view" data-k="exp">花費</button></nav><button data-a="go" id="go">換成我的檔案</button></div></header>
+<section class="head" aria-label="摘要"><div class="in"><p id="who"></p><div id="sum" aria-live="polite"></div><div class="cols" id="cols" aria-hidden="true"></div></div></section>
+<main><div class="in" id="exp" hidden></div><div class="in" id="rec"><div class="key" id="key"></div><div class="wrap"><section aria-label="對帳結果"><div id="list"></div></section>
 <section id="files"><h2 class="s">換成你的檔案</h2><p class="hint" style="margin:0">CSV 或 Excel 都可以。檔案只在你的瀏覽器裡處理，不會上傳。</p><div id="slots"></div>
 <div class="set"><label>手續費 %<input id="rate" inputmode="decimal" autocomplete="off" placeholder="照入帳表"></label><label>差幾元以內不算<input id="tol" inputmode="numeric" autocomplete="off"></label><label>幾天內會入帳<input id="days" inputmode="numeric" autocomplete="off"></label><label>同一編號有好幾列<select id="multi"><option value="once">金額一樣算一次</option><option value="sum">全部加總</option></select></label></div>
 <p class="foot" id="foot"></p></section></div></div></main>
@@ -179,7 +186,7 @@ function pieSvg(v,p){const t=sum(v,x=>x);let a=-Math.PI/2;const xy=(r,g)=>(150+r
  return`<svg viewBox="0 0 300 300" role="img" aria-label="花費分類圓餅圖，${v.map((x,i)=>x?CAT[i]+' '+pct(x,p[i]):'').filter(Boolean).join('，')}">${sh}${tx}</svg>`}
 function drawExp(){R=run();$('who').textContent=S.demo?'小島選物，範例資料':'你的資料';$('go').textContent='記一筆花費';
  const ms=[...new Set([...S.ex,...fees()].map(x=>x.date.slice(0,7)))].filter(Boolean).sort().reverse();if(S.mon&&!ms.includes(S.mon))S.mon='';const it=items(),v=CAT.map((_,i)=>sum(it.filter(x=>x.c==i),x=>x.m)),p=share(v),T=sum(v,x=>x),top=v.indexOf(Math.max(...v));if(S.sel!=null&&!v[S.sel])S.sel=null;
- $('sum').innerHTML=`<h1>花了<span class="n" style="margin:0 4px">${c3(T)}</span>元</h1><p class="gapx">${T?`最多的是${CAT[top]}，占 ${pct(v[top],p[top])}`:'還沒有花費'}</p><select class="mon" id="mon" aria-label="看哪個月"><option value="">全部期間</option>${ms.map(m=>`<option value="${m}" ${m==S.mon?'selected':''}>${m.slice(0,4)} 年 ${+m.slice(5)} 月</option>`).join('')}</select>`;
+ $('sum').innerHTML=`<h1>${T?`最多的是${CAT[top]}，占 ${pct(v[top],p[top])}`:'還沒有花費'}</h1><dl class="fig three"><div><dt>總花費</dt> <dd class="n">${c3(T)}</dd></div><div><dt>${T?CAT[top]:'最多的分類'}</dt> <dd class="n">${c3(v[top])}</dd></div><div><dt>筆數</dt> <dd class="n">${it.length}</dd></div></dl><select class="mon" id="mon" aria-label="看哪個月"><option value="">全部期間</option>${ms.map(m=>`<option value="${m}" ${m==S.mon?'selected':''}>${m.slice(0,4)} 年 ${+m.slice(5)} 月</option>`).join('')}</select>`;
  const li=S.sel==null?it:it.filter(x=>x.c==S.sel),when=x=>x.auto?(x.date?+x.date.slice(5)+' 月，':'')+'自動帶入':(x.date?md(x.date)+'，':'')+CAT[x.c],row=x=>{const h=`<span><b>${esc(x.t)}</b><small><i class="dot" style="background:var(--c${x.c})"></i>${when(x)}</small></span><span class="r"><span class="n">${c3(x.m)}</span></span>`;return`<li>${x.auto?`<div class="row">${h}</div>`:`<button class="row" data-a="editx" data-x="${x.id}">${h}</button>`}</li>`};
  $('exp').innerHTML=(T?`<div class="pie">${pieSvg(v,p)}<div>${v.map((x,i)=>[x,i]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(([x,i])=>`<button class="cat" data-a="cat" data-k="${i}" aria-pressed="${S.sel==i}"><i style="background:var(--c${i})"></i><b>${CAT[i]}</b><span class="n">${c3(x)}</span><span class="n p">${pct(x,p[i])}</span></button>`).join('')}<p class="hint" style="margin-top:8px">點一個分類，只看那一類的花費。</p></div></div>`:'<p class="hint" style="padding-top:24px">先記一筆，或匯入花費表，就會畫出圓餅圖。</p>')+
  `<div class="act"><button class="big" data-a="addx">記一筆花費</button><label class="pick alt">匯入花費表<input type="file" id="file-x" data-f="x" accept=".csv,.tsv,.txt,.xlsx,.xls" aria-label="匯入花費表"></label></div>${S.err.x?`<p class="err" role="alert">${esc(S.err.x)}</p>`:''}
@@ -187,15 +194,16 @@ function drawExp(){R=run();$('who').textContent=S.demo?'小島選物，範例資
  <p class="foot">${S.demo?'目前是範例資料，重新整理就會還原。':'重新整理後要重新輸入。'}分類是看項目名稱自動猜的，猜錯可以點進去改，同名的會一起改。</p>`}
 function drawRec(){R=run();$('who').textContent=S.demo?'小島選物，範例資料':'你的檔案';$('go').textContent=S.demo?'換成我的檔案':'用回範例';slots();
  for(const i of['rate','tol','days','multi'])if(document.activeElement!=$(i))$(i).value=S.set[i];
- if(!R){const m=!S.o?'訂單表':!S.p?'入帳表':'欄位';$('sum').innerHTML=`<h1>${m=='欄位'?'還要選欄位':'還差'+m}</h1><p class="gapx" style="padding-bottom:20px">${m=='欄位'?'請在下面選哪一欄是訂單編號、哪一欄是金額。':'兩份都放進來就會自動核對。'}</p>`;$('cols').hidden=true;$('key').textContent='';$('list').innerHTML='';$('foot').textContent='';return}
+ if(!R){const m=!S.o?'訂單表':!S.p?'入帳表':'欄位';$('sum').innerHTML=`<h1>${m=='欄位'?'還要選欄位':'還差'+m}</h1><p class="sub">${m=='欄位'?'請在下面選哪一欄是訂單編號、哪一欄是金額。':'兩份都放進來就會自動核對。'}</p>`;$('cols').hidden=true;$('key').textContent='';$('list').innerHTML='';$('foot').textContent='';return}
  const L=lists(),op=L.bad.filter(x=>!S.done[sid(x)]),lo=-sum(op.filter(x=>x.d<0),x=>x.d),hi=sum(op.filter(x=>x.d>0),x=>x.d);
- $('sum').innerHTML=op.length?`<h1><span class="n">${op.length}</span>筆對不上</h1><p class="gapx"><span>少收 <span class="n">${c3(lo)}</span> 元</span><span>多收 <span class="n">${c3(hi)}</span> 元</span></p>`:`<h1>${L.bad.length?'都查清楚了':'全部對得上'}</h1><p class="gapx">${L.ok.length} 筆訂單和入帳金額一致</p>`;
+ const due=R.res.filter(x=>x.k!='wait'),fig=(t,v,c='')=>`<div><dt>${t}</dt> <dd class="n ${c}">${c3(v)}</dd></div>`;
+ $('sum').innerHTML=`<h1>${op.length?`<span class="n">${op.length}</span>筆對不上`:L.bad.length?'都查清楚了':'全部對得上'}</h1><p class="sub">核對了 ${R.res.length} 筆，入帳資料到 ${md(R.last)}，單位是元</p><dl class="fig">${fig('少收',lo,lo?'x':'')}${fig('多收',hi,hi?'x':'')}${fig('應入帳',sum(due,x=>x.exp))}${fig('實際入帳',sum(due,x=>x.got))}</dl>`;
  const all=R.res.length>60?[...L.bad,...L.wait,...L.ok].slice(0,60):R.res.filter(x=>x.exp||x.got),mx=Math.max(1,...all.map(x=>Math.max(x.exp,x.got)));$('cols').hidden=false;
  $('cols').innerHTML=all.map(x=>{const h=v=>Math.max(0,v)/mx*100+'%',b=bad(x)&&!S.done[sid(x)];return x.k=='wait'?`<i class="w"><u style="height:${h(x.exp)}"></u></i>`:!b?`<i><u style="height:${h(Math.max(x.got,x.exp))}"></u></i>`:`<i class="${x.d<0?'hole':''}"><s style="height:${h(Math.abs(x.d))}"></s><u style="height:${h(Math.min(x.got,x.exp))}"></u></i>`}).join('');
- $('key').textContent=`一根是一筆，越高金額越大。紅框是少收，紅色實心是多收${L.wait.length?'，虛線是還沒到入帳日':''}。`+(R.res.length>60?'筆數較多，圖上只畫 60 筆。':'');
- const T={bad:'對不上',wait:'還沒到',ok:'對得上'},a=L[S.tab],row=x=>`<li><button class="row ${S.done[sid(x)]?'done':''}" data-a="open" data-k="${esc(sid(x))}"><span><b>${bad(x)?KIND[x.k]:nt(x.exp)}</b><small>${esc(x.id)}${x.date?'，'+md(x.date):''}${bad(x)&&x.k!='extra'?`，應收 ${c3(x.exp)}，實收 ${c3(x.got)}`:''}</small></span><span class="r">${bad(x)?`<span class="n x">${sgn(x.d)}</span>`:x.k=='ok'?(x.got?'已入帳':'已全額退款'):'等入帳'}</span></button></li>`;
+ $('key').innerHTML=`<span><i></i>已入帳</span><span><i class="h"></i>少收</span><span><i class="o"></i>多收</span>${L.wait.length?'<span><i class="w"></i>還沒到入帳日</span>':''}${R.res.length>60?'<span>筆數較多，圖上只畫 60 筆</span>':''}`;
+ const T={bad:'對不上',wait:'還沒到',ok:'對得上'},a=L[S.tab],row=x=>`<li><button class="row ${S.done[sid(x)]?'done':''}" data-a="open" data-k="${esc(sid(x))}"><span><b>${bad(x)?KIND[x.k]:x.k=='wait'?'等入帳':x.got?'已入帳':'已全額退款'}</b><small>${esc(x.id)}${x.date?'，'+md(x.date):''}${bad(x)&&x.k!='extra'?`，應收 ${c3(x.exp)}，實收 ${c3(x.got)}`:''}</small></span><span class="c">${esc(x.id)}</span><span class="c">${x.date?md(x.date):''}</span><span class="c n">${x.k=='extra'?'':c3(x.exp)}</span><span class="c n">${x.k=='wait'?'':c3(x.got)}</span><span class="r">${bad(x)?`<span class="n x">${sgn(x.d)}</span>`:`<span class="n">${c3(x.k=='ok'?x.got:x.exp)}</span>`}</span></button></li>`;
  $('list').innerHTML=(R.guess?`<div class="tip">大部分入帳都比訂單少約 ${R.guess}%，看起來是手續費。<br><button class="link" data-a="fee">用 ${R.guess}% 重新核對</button></div>`:'')+(R.sci?`<div class="tip">有 ${R.sci} 個訂單編號變成「1.2E+14」這種格式，後面的數字已經不見了，配對會出錯。請改放原始的 Excel 檔。</div>`:'')+
- `<div class="kinds">${Object.keys(T).map(k=>`<button data-a="tab" data-k="${k}" aria-pressed="${k==S.tab}">${T[k]} ${L[k].length}</button>`).join('')}</div><ul>${a.slice(0,S.lim).map(row).join('')||'<li class="hint" style="padding:16px 0">這裡沒有交易。</li>'}</ul>`+(a.length>S.lim?`<button class="link" data-a="more">再顯示 100 筆，還有 ${a.length-S.lim} 筆</button>`:'')+
+ `<div class="kinds">${Object.keys(T).map(k=>`<button data-a="tab" data-k="${k}" aria-pressed="${k==S.tab}">${T[k]} ${L[k].length}</button>`).join('')}</div><div class="th" aria-hidden="true"><span>狀態</span><span>訂單編號</span><span>日期</span><span>應入帳</span><span>實際入帳</span><span>${S.tab=='bad'?'差額':'金額'}</span></div><ul>${a.slice(0,S.lim).map(row).join('')||'<li class="hint" style="padding:16px 0">這裡沒有交易。</li>'}</ul>`+(a.length>S.lim?`<button class="link" data-a="more">再顯示 100 筆，還有 ${a.length-S.lim} 筆</button>`:'')+
  (L.bad.length?`<div class="act"><button class="big" data-a="copylist">複製對不上的清單</button>${self===top?'<button class="alt" data-a="down">下載 CSV</button>':''}</div>`:'');
  $('foot').textContent=(S.demo?'目前是範例資料，重新整理就會還原。':'重新整理後要重新選檔案。')+(R.skip?` 有 ${R.skip} 列沒有編號或金額，已略過。`:'')}
 function slots(){if($('slots').contains(document.activeElement)&&document.activeElement.tagName=='SELECT')return;$('slots').innerHTML=['o','p'].map(k=>{const t=S[k],f=F[k];return`<div class="slot" data-s="${k}"><h3>${f.t}</h3><p>${t?esc(t.name)+'，'+t.body.length+' 列':f.h}</p>${S.err[k]?`<p class="err" role="alert">${esc(S.err[k])}</p>`:''}<label class="pick alt">${t&&!S.demo?'換一個檔案':'選擇檔案'}<input type="file" id="file-${k}" data-f="${k}" accept=".csv,.tsv,.txt,.xlsx,.xls" aria-label="選擇${f.t}"></label>${t&&!S.demo?`<div class="map">${Object.entries(f.c).map(([c,n])=>`<label>${n}<select data-m="${k}.${c}"><option value="-1">${c=='id'||c=='amt'?'請選擇':'沒有這一欄'}</option>${t.head.map((h,i)=>`<option value="${i}" ${t.map[c]==i?'selected':''}>${esc(h)}</option>`).join('')}</select></label>`).join('')}</div>`:''}</div>`}).join('')}
