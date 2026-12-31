@@ -9,15 +9,17 @@
 <meta property="og:description" content="把蝦皮、賣貨便、IG 私訊的訂單放在一起，看每個商品實際賺多少、哪些賣了在賠。">
 <meta property="og:url" content="https://zyile086-prog.github.io/shop-tools/profit/">
 <meta property="og:locale" content="zh_TW">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23ecdfdb'%2F%3E%3Ccircle%20cx%3D'32'%20cy%3D'24'%20r%3D'10'%20fill%3D'%23a5443a'%2F%3E%3Cpath%20d%3D'M0%2039q8-7%2016%200t16%200%2016%200%2016%200v11q0%2014-14%2014H14Q0%2064%200%2050z'%20fill%3D'%23365a6d'%2F%3E%3C%2Fsvg%3E">
 <meta name="claude:search" content="網拍小賣家的利潤工具。商品畫成浮在水面的物件，水上是賺錢、水下是賠錢，把商品往上拉就會算出要賣多少才不賠。可看今天、近 7 天、近 30 天的淨利，有今天該做的事、利潤走勢、通路比較、記錄賣出、匯入 CSV 或 Excel，也能用 IG 或 LINE 的對話截圖、或貼上文字整理成訂單，看還沒收款的等了幾天，並寫好確認、催款、收到錢、出貨的回覆文字。通路頁用水位圖估算這個月離 10 萬元稅籍登記門檻還差多少。霧粉色的暮光天空配深藍海水，低飽和的插畫風格，思源黑體配 LINE Seed 數字，預設資料是範例。類似淨利儀表板、保本價試算、蝦皮手續費計算、催款訊息範本。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--night:#17242d;--bg:light-dark(#fbfaf9,#10171c);--ink:light-dark(#1c2a33,#f2edea);--soft:light-dark(#586269,#aab2b6);--sky:light-dark(#ecdfdb,#252a34);--sky2:light-dark(#e3dcdc,#181e26);--sea:light-dark(#365a6d,#3c667b);--deep:light-dark(#1d3644,#183140);--reef:light-dark(#2b4a5a,#264858);--line:light-dark(#e3dedb,#2a343b);--card:light-dark(#ffffff,#182127);--pane:light-dark(#f3efed,#1d272d);--pri:light-dark(#1c2a33,#f2edea);--prt:light-dark(#ffffff,#17242d);--acc:#f3ebdd;--bad:#a5443a;--badt:light-dark(#9b3d33,#eba79c);--pos:light-dark(#365a6d,#9fbfce);--neg:light-dark(#b0574b,#d98f82);--c1:#c3aca6;--c2:#826a71;--c3:#ddcec7;--keep:light-dark(#365a6d,#9fbfce);--keept:light-dark(#ffffff,#17242d);--wb:light-dark(#f3e8d3,#3a3428);--wt:light-dark(#1c2a33,#f2edea)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(red,red)){:root,:root[data-theme]{color-scheme:light;--bg:#fbfaf9;--ink:#1c2a33;--soft:#586269;--sky:#ecdfdb;--sky2:#e3dcdc;--sea:#365a6d;--deep:#1d3644;--reef:#2b4a5a;--line:#e3dedb;--card:#ffffff;--pane:#f3efed;--pri:#1c2a33;--prt:#ffffff;--badt:#9b3d33;--pos:#365a6d;--neg:#b0574b;--keep:#365a6d;--keept:#ffffff;--wb:#f3e8d3;--wt:#1c2a33}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "LINE Seed TW","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "LINE Seed TW","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,h3{font-weight:900;line-height:1.15;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;min-height:44px}
 input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{-webkit-appearance:none}
@@ -34,7 +36,7 @@ main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .who{font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}.who button{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .hero h1{font-size:clamp(34px,10vw,64px);margin-top:4px}.hero h1 span{white-space:nowrap}
 .pers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;max-width:640px}
-.pers button{text-align:start;padding:9px 12px 10px;border-radius:16px;background:light-dark(#ffffff80,#ffffff14);line-height:1.3}.pers [aria-pressed=true]{background:var(--pri);color:var(--prt)}
+.pers button{text-align:start;padding:9px 12px 10px;border-radius:16px;background:#ffffff80;background:light-dark(#ffffff80,#ffffff14);line-height:1.3}.pers [aria-pressed=true]{background:var(--pri);color:var(--prt)}
 .pers b{display:block;font-size:20px;font-weight:900}.pers small{font-size:13px;display:block}
 .scene{position:relative;height:330px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.scene::-webkit-scrollbar{display:none}
 .in{position:relative;height:100%}
@@ -45,7 +47,7 @@ main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .tok{position:absolute;width:var(--tk);margin-left:calc(var(--tk)/-2);top:0;z-index:1;display:grid;justify-items:center;touch-action:pan-x;cursor:grab;transition:transform .7s cubic-bezier(.3,1.4,.5,1);user-select:none;-webkit-user-select:none;padding:0;border-radius:14px}
 .tok.drag{transition:none;cursor:grabbing;z-index:3}.pic{display:block;width:64px;height:64px;pointer-events:none}.pic img,.pic svg{width:100%;height:100%;display:block}.pic img{object-fit:cover;border-radius:22%}
 .tag{margin-top:2px;background:#fff;color:var(--night);border-radius:7px;font-weight:900;font-size:15px;line-height:24px;padding:0 8px;white-space:nowrap;box-shadow:0 1px 3px #0003}.tag.x{background:var(--bad);color:#fff}
-.chsw{display:flex;gap:4px;margin-top:16px}.chsw button{padding:0 14px;border-radius:99px;font-weight:700;font-size:15px}.chsw [aria-pressed=true]{background:light-dark(#fff,#ffffff2e)}
+.chsw{display:flex;gap:4px;margin-top:16px}.chsw button{padding:0 14px;border-radius:99px;font-weight:700;font-size:15px}.chsw [aria-pressed=true]{background:#fff;background:light-dark(#fff,#ffffff2e)}
 .seabed{background:var(--deep);color:#fff;padding-block:8px 34px}.seabed .tip{font-size:15px;padding-bottom:26px}
 .seabed h2,.sec h2{font-size:clamp(25px,5vw,34px)}
 .cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}.ln{border-radius:18px;background:var(--pane);padding:12px;display:grid;gap:8px}.ln .r{display:grid;grid-template-columns:1fr 64px 84px;gap:8px}.ln .r1{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center}.f .ln :is(input,select){margin-top:0}.ln label{font-size:13px}.warn{background:var(--wb);color:var(--wt);border-radius:12px;padding:8px 12px;font-size:15px;font-weight:500}.shot{max-height:270px;overflow:auto;border-radius:16px;background:var(--pane);display:grid;gap:4px;overscroll-behavior:contain}.shot img{width:100%;max-width:390px;margin:auto;display:block}.good2{font-weight:500;font-size:15px}.busy{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pane);border-radius:16px;padding:6px 8px 6px 16px;min-height:56px}.f .file{min-height:64px;background:var(--pri);color:var(--prt);font-weight:900}.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:15px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}.f textarea{display:block;width:100%;min-height:128px;margin-top:4px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;font:inherit;font-size:17px;color:inherit;resize:vertical}
@@ -57,8 +59,8 @@ main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #tipb{position:absolute;top:0;background:var(--pri);color:var(--prt);border-radius:10px;padding:5px 10px;font-size:14px;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
 .head{padding-block:22px 18px;background:var(--sky)}.head h1{font-size:clamp(30px,7vw,46px)}.head p{margin-top:6px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tools input{flex:1 1 180px;max-width:360px}
-.fld,.tools input{border:0;border-radius:14px;background:light-dark(#fff,#ffffff1f);min-height:46px;padding:0 14px;width:100%}
-.pill{border-radius:99px;padding:0 16px;font-weight:700;background:light-dark(#ffffff80,#ffffff14)}.pill[aria-pressed=true]{background:var(--pri);color:var(--prt)}
+.fld,.tools input{border:0;border-radius:14px;background:#fff;background:light-dark(#fff,#ffffff1f);min-height:46px;padding:0 14px;width:100%}
+.pill{border-radius:99px;padding:0 16px;font-weight:700;background:#ffffff80;background:light-dark(#ffffff80,#ffffff14)}.pill[aria-pressed=true]{background:var(--pri);color:var(--prt)}
 .main{background:var(--pri);color:var(--prt);border-radius:99px;font-weight:900;padding:0 22px;min-height:48px}
 .res{margin-left:auto}.goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;padding-block:20px}
 .good{border-radius:22px;overflow:hidden;background:var(--sky);display:flex;flex-direction:column;text-align:start;width:100%;height:100%;position:relative}.good::before{content:"";position:absolute;inset:auto 0 0;height:var(--h);background:var(--sea)}
@@ -76,7 +78,7 @@ main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:14px}.file{position:relative;display:grid;place-items:center;min-height:52px;border-radius:16px;background:var(--sky);font-weight:700;cursor:pointer;padding:0 12px}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 .err{color:var(--badt);font-weight:700;margin-top:10px}.foot{font-size:14px;color:var(--soft);padding-block:4px 30px;max-width:44em}
 .lnk{text-decoration:underline;text-underline-offset:4px;font-weight:700}
-dialog{border:0;padding:0;width:min(520px,100%);max-width:none;max-height:92dvh;margin:auto auto 0;border-radius:26px 26px 0 0;background:color-mix(in srgb,var(--bg) 99.6%,transparent);color:var(--ink);overflow:auto}.nb{white-space:nowrap}dialog::backdrop{background:#0a1015cc}
+dialog{border:0;padding:0;width:min(520px,100%);max-width:none;max-height:92vh;max-height:92dvh;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);overflow:auto}@supports (color:color-mix(in srgb,red,red)){dialog{background:color-mix(in srgb,var(--bg) 99.6%,transparent)}}.nb{white-space:nowrap}dialog::backdrop{background:#0a1015cc}
 .dh{background:var(--sky);padding:16px 18px 0;display:grid;grid-template-columns:1fr 104px;gap:10px;align-items:end;position:relative;overflow:hidden}.dh.lo{background:var(--sea);color:#fff}.dh h2{font-size:24px;padding-bottom:4px}.dh .pic{width:104px;height:104px}.dh p{font-size:17px;font-weight:700;padding-bottom:16px}
 .db{padding:14px 18px max(18px,env(safe-area-inset-bottom))}.db h2{font-size:24px;margin-bottom:10px}
 .price{display:grid;grid-template-columns:1fr 112px;gap:14px;align-items:center}.price input[type=range]{width:100%;height:44px;accent-color:var(--pos);margin:0}
@@ -167,8 +169,8 @@ function toast(t,u=true){$('tt').textContent=t;$('ub').hidden=!u;$('toast').hidd
 const pop=h=>{$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0},close=()=>$('dlg').open&&$('dlg').close();
 //對話
 const CN={一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9},cn=s=>/^\d+$/.test(s)?+s:s.includes('十')?(CN[s.split('十')[0]]||1)*10+(CN[s.split('十')[1]]||0):CN[s]||0;
-const QT='(?:(\\d{1,3}|[一二兩三四五六七八九]?十[一二三四五六七八九]?|[一二兩三四五六七八九])\\s*(?:件|條|雙|副|對(?![嗎吧了])|頂|盒|份|組|隻|只|支|瓶|罐|包|套|張|本|雙|個(?!月|禮拜|星期|問題|小時|人))|[xX×*+]\\s*(\\d{1,2})(?!\\d))';
-const COL=/(?:焦糖|燕麥|奶茶|米白|軍綠|酒紅|墨綠|霧藍|霧粉|丹寧|奶油|可可|鐵灰|灰藍|湖水綠|抹茶)色?|(?:深|淺)?(?:卡其|藏青|黑|白|灰|米|紅|藍|綠|粉|紫|黃|棕|咖啡|杏|駝|橘)(?:色|(?=\s*(?:[SMLX\/)]|[一兩二三四五\d]|的|款|$)))/g,SIZ=/(?<![A-Za-z])(?:XXL|XL|XS|S|M|L|F)(?![A-Za-z])|\d{2}號|[大中小]號/gi;
+const UN='(?:件|條|雙(?!人|層|面|色)|副|對(?![嗎吧了])|頂|盒|份|組|隻|只|支|瓶|罐|包|套|張|本|片|顆|束|串|盆|枚|箱|桶|袋(?!子)|個(?!月|禮拜|星期|問題|小時|人))',QT='(?:(\\d{1,3}|[一二兩三四五六七八九]?十[一二三四五六七八九]?|[一二兩三四五六七八九])\\s*'+UN+'|[xX×*+]\\s*(\\d{1,2})(?!\\d))';
+const COL=/(?:焦糖|燕麥|奶茶|米白|軍綠|酒紅|墨綠|霧藍|霧粉|丹寧|奶油|可可|鐵灰|灰藍|湖水綠|抹茶)色?|(?:深|淺)?(?:卡其|藏青|黑|白|灰|米|紅|藍|綠|粉|紫|黃|棕|咖啡|杏|駝|橘)(?:色|(?=\s*(?:[SMLX\/)]|[一兩二三四五\d]|的|款|$)))/g,LB=(()=>{try{new RegExp('(?<!a)b');return'(?<![A-Za-z])'}catch{return'\\b'}})(),SIZ=new RegExp(LB+'(?:XXL|XL|XS|S|M|L|F)(?![A-Za-z])|\\d{2}號|[大中小]號','gi');
 const sum2=a=>a.reduce((t,l)=>t+l.q,0);
 const lcs=(a,b)=>{let m=0;for(let i=0;i<a.length;i++)for(let j=i+m+1;j<=a.length&&b.includes(a.slice(i,j));j++)m=j-i;return m};
 function who(t,items){const x=t.toLowerCase();let l=items.map(i=>({i,s:lcs(i.n.toLowerCase().replace(/\s/g,''),x.replace(/\s/g,''))})).filter(o=>o.s>1),g=false;
@@ -176,7 +178,7 @@ function who(t,items){const x=t.toLowerCase();let l=items.map(i=>({i,s:lcs(i.n.t
  if(!l.length)return null;const m=Math.max(...l.map(o=>o.s)),b=l.filter(o=>o.s==m).map(o=>o.i);return{it:b[0],or:b.slice(1),g}}
 function talk(raw,items){const L=[],W=[],px=new Map(),hold=[],tot=[],cand=new Map();const cp=(id,v)=>{px.set(id,v);(cand.get(id)||cand.set(id,[]).get(id)).push(v)};let ctx=null,nw='',ask0='';const seen=new Map(),gone=new Set();let total=null,ship=0,pay='',hid=0;
  const txt=raw.normalize('NFKC').split('\n').map(s=>s.trim()).filter(s=>{if(!s||/^(上午|下午|AM|PM)?\s*\d{1,2}:\d{2}\s*(AM|PM)?$/i.test(s)||/^(已讀|已傳送|你已傳送|你傳送了|Seen|You sent)/i.test(s))return false;return true})
- .map(s=>s.replace(/(?:\+?886[- ]?|0)9\d{2}[- ]?\d{3}[- ]?\d{3}/g,()=>(hid++,'。'))).map(s=>s.replace(/\d[\d-]{8,}\d/g,()=>(hid++,' ')));
+ .map(s=>s.replace(/(?:\+?886[- ]?|0)9\d{2}[- ]?\d{3}[- ]?\d{3}/g,()=>(hid++,'。'))).map(s=>s.replace(/\d[\d-]{8,}\d/g,()=>(hid++,' ')).replace(/(?:訂金|定金|尾款)\D{0,3}\d{2,6}/g,' '));
  const find=(id,t)=>L.find(l=>l.it?.id==id&&l.t==t),same=(id,t)=>{const a=L.filter(l=>l.it?.id==id);return find(id,t)||(a.length==1&&(!t||!a[0].t)?a[0]:null)};
  const put=(w,nm,t,q,add,fl=[])=>{const id=w?.it.id,al=L.filter(l=>w&&l.it?.id==id);if(!t&&!add&&al.length>1&&sum2(al)==q)return al[0];const o=w?(add&&t?find(id,t):same(id,t)):L.find(l=>!l.it&&l.nm==nm&&l.t==t);if(o){if(t)o.t=t;if(add)o.q+=q;else if(o.q!=q){o.q=q;o.f.push('數量前後不同，用後面說的')}return o}
   const f=[...fl];if(w?.or.length)f.push('也可能是'+w.or.map(x=>x.n).join('、'));else if(w?.g)f.push('商品是猜的');if(!w)f.push('找不到這個商品');const l={it:w?.it||null,nm,t,q,f};L.push(l);return l};
@@ -184,12 +186,12 @@ function talk(raw,items){const L=[],W=[],px=new Map(),hold=[],tot=[],cand=new Ma
   //算式：品名 159x2=318、199x3+159=756
   line=line.replace(/([^\d\s=+，,。:：]{2,}?)\s*(\d{2,5})\s*[xX×*]\s*(\d{1,2})(?!\d)(?:\s*=\s*\d+)?(?![\d+]*\s*\+?\s*\d*\s*=)/g,(m,a,b,c)=>{const w=who(a,items);if(!w||w.g)return m;px.set(w.it.id,+b);ctx=w;const o=same(w.it.id,'');if(!o)put(w,'','',+c,false);else if(L.filter(l=>l.it?.id==w.it.id).length==1)o.q=+c;return' '});
   const eq=line.match(/^(.*\d.*?)=\s*(\d[\d,]*)/);if(eq&&/[+xX×*]/.test(eq[1])){tot.push(total=+eq[2].replace(/,/g,''));const sh=eq[1].match(/(\d{2,3})\s*(?:元)?\s*運費|運費\s*(\d{2,3})/);if(sh)ship=+(sh[1]||sh[2]);const by=eq[1].split('+').map(z=>({w:who(z.replace(/\d+/g,''),items),n:z.match(/\d{2,5}/)})).filter(z=>z.w&&!z.w.g&&z.n);for(const z of by){px.set(z.w.it.id,+z.n[0]);if(!L.some(l=>l.it?.id==z.w.it.id))put(z.w,'','',1,false)}line=line.replace(eq[0],' ')}
-  let bare=[];for(let s of line.split(/(?<=[?？!！。])|[，,、;；~](?!\d{3}(?!\d))|\s+(?=不要|不用|取消)|\s*(?:還有(?=[^嗎貨現]{2,})|然後|順便|跟|和|以及|加上)\s*/)){if(!s||!s.trim())continue;if(/[縣市區鄉鎮].*(路|街|大道|巷).*\d+\s*號|門市|店號/.test(s)){hid++;continue}
+  let bare=[];for(let s of line.replace(/[?？!！。]/g,'$&\u0002').split(/\u0002|[，,、;；~](?!\d{3}(?!\d))|\s+(?=不要|不用|取消)|\s*(?:還有(?=[^嗎貨現]{2,})|然後|順便|跟|和|以及|加上)\s*/)){if(!s||!s.trim())continue;if(/[縣市區鄉鎮].*(路|街|大道|巷).*\d+\s*號|門市|店號/.test(s)){hid++;continue}
   if(/[末後]\s*[五5]\s*碼/.test(s)){pay='said';s=s.replace(/[末後]\s*[五5]\s*碼\D{0,4}\d{0,5}/,' ')}
   if(/(已經?|剛剛?|都)\s*(轉|匯|付|刷)|(轉|匯|付)(好|完|過去|出)?了|我(轉帳|匯款)(囉|了|嚕)|已付款|已匯款|匯款完成/.test(s)&&!/還沒|尚未|沒有|嗎|再|等/.test(s)){pay='said'}else if(/(等|晚|明|待|再).{0,4}(轉|匯|付)|還沒.{0,2}(轉|匯|付)|貨到付款/.test(s)&&!pay||/(匯款|轉帳|付款).{0,3}(明天|晚點|等等|再)/.test(s)&&!pay)pay='later';
-  if(/破|瑕疵|壞|補寄|退貨|退款|換貨|寄錯|少寄/.test(s)){W.push('對話裡有提到瑕疵、退換或補寄，這部分沒有放進訂單');continue}if(/^\s*(還)?剩|其中/.test(s))continue;
+  if(/破|瑕疵|壞|補寄|退貨|退款|換貨|寄錯|少寄/.test(s)){W.push('對話裡有提到瑕疵、退換或補寄，這部分沒有放進訂單');continue}if(/^\s*(?:現貨|目前|現在)?(?:只|還)?剩|其中/.test(s))continue;
   let m=s.match(/(?:已轉|已匯|轉了|匯了|總共|一共|總計|合計|共計|共|總金額|total)\D{0,5}?(\d[\d,]*)(?!\s*[件條雙個])/i);if(m&&+m[1].replace(/,/g,'')>9){tot.push(total=+m[1].replace(/,/g,''));if(/含運/.test(s))ship=-1;s=s.replace(m[0],'')}
-  m=s.match(/(\d{2,6})\s*元?\s*含運|含運\D{0,3}(\d{2,6})|(?:那|這樣)(?:就|總共)?是?\D{0,2}(\d{2,6})(?!\s*[件條雙個])/);if(m){tot.push(total=+(m[1]||m[2]||m[3]));s=s.replace(m[0],'')}
+  m=s.match(/(\d{2,6})\s*元?\s*含運(?!\D{0,3}\d{2})|含運\D{0,3}(\d{2,6})|(?:那|這樣)(?:就|總共)?是?\D{0,2}(\d{2,6})(?!\s*[件條雙個])/);if(m){tot.push(total=+(m[1]||m[2]||m[3]));s=s.replace(m[0],'')}
   m=s.match(/(?:運費|郵資)\D{0,3}(\d{2,3})/);if(m){if(ship!=-1)ship=+m[1];s=s.replace(m[0],'')}
   s=s.replace(/\d{1,2}[\/月]\d{1,2}日?|\d{1,2}:\d{2}/g,'');
   if(me){let any=false;for(const k of s.matchAll(/(\D*?)(\d{2,5})(?!\d)/g)){const a=k[1],w=who(a,items),n0=a.match(new RegExp(QT)),n=n0?cn(n0[1]||n0[2]):0;if(w&&!w.g){ctx=w;nw=''}if(!ctx){const u=a.replace(new RegExp(QT,'g'),'').replace(/有|賣|是|只要|算你|現在|目前|哦|喔|唷|耶|好的?|價格|單價|[\s~!:,.。，！：～]/g,'');if(u.length>1&&u.length<11)nw=u}const id=ctx?ctx.it.id:'new';if(n>1)hold.push({id,n,p:+k[2]});else cp(id,+k[2]);any=true}
@@ -221,6 +223,32 @@ function talk(raw,items){const L=[],W=[],px=new Map(),hold=[],tot=[],cand=new Ma
  const lost=[...seen.values()].filter(i=>!gone.has(i.id)&&!L.some(l=>l.it?.id==i.id));if(L.length&&lost.length)W.push('對話有提到'+lost.map(i=>i.n).join('、')+'，但沒有放進訂單');
  if(L.length>1&&new Set(L.map(l=>l.it?.id)).size<L.length&&L.some(l=>!l.t))W.push('同一個商品出現兩次，請看是不是重複');
  return{L,W:[...new Set(W)],total,ship,pay,hid,sure}}
+const LEAD=/^(?:這一?[個款件條雙隻張組頂支瓶盒本把台副對罐包套片顆束串盆枚位]|那一?[個款件條雙隻張組頂支瓶盒本把台副對罐包套片顆束串盆枚位]|預訂|預購|訂購|購買|詢價|哈囉|嗨|hi|hello|[你妳您]好|老闆娘?|賣家|店家|小編|姐姐|小姐|寶貝|親愛的|美女|帥哥|水水|(?:在|從)?(?:ig|fb|line|限動|限時動態|貼文|照片|圖片|圖|網站|上面|裡面)(?:上面?|裡面?)?(?:的|有)?|[你妳]們?家?的|詢問|了解|想看|看到|不好意思|請問|想請?問|問一下|一下|麻煩|幫我|幫忙|我們?|想要|想買|想訂|想|還要|還想|要|買|訂|留|下單|那麼?|這樣|就|先|再|也|另外|追加|加購|有賣|有的?|賣|好的?|收到|的|ok|對|嗯+|沒問題|可以|目前|現在|是|只要|只|算[你妳]|一樣的?|都|喔|哦|啊|[\s,.!?~:、。…$*+/()-])+/i,
+TAIL=/(?:有在?賣|還有(?:現貨|貨)?|還在|我?要了|我要?|了|的價[格錢]|有(?:現貨|貨)|現貨|多少錢?|怎麼賣|可以[訂買]|有|價格|單價|售價|原價|特價|一樣的?|謝謝|感謝|各要?|嗎|呢|喔|哦|唷|耶|啦|囉|嘍|的|是|要|每|共|款|色|[\s,.!?~:、。…$*+/()-])+$/i,
+NOT=/剩|以上|以下|可愛|好美|超美|好棒|心動|^[超很太真]|^好[^\u4e00-\u9fff]?.$|^[這那]|^[單雙整每兩][個款件條雙隻張組頂支瓶盒本把台副對罐包套片顆束串盆枚位]?人?$|^[大中小][個款件條雙隻張組頂支瓶盒本把台副對罐包套片顆束串盆枚位]$|訂金|定金|尾款|便宜|滿千|冷藏|冷凍|自取|來[一兩二三]|改成|現貨|運費|郵資|宅配|店到店|超商|全家|萊爾富|賣貨便|蝦皮|郵局|匯|轉帳|付款|貨到|帳[號戶]|總共|一共|合計|免運|含運|面交|門市|地址|電話|姓名|收件|顏色|尺[寸碼]|預購|優惠|折扣|打折|[今明後昨]天|晚點|等等|謝|收到|沒問題|數量|規格|照片|圖片|材質|時間|星期|禮拜|寄|出貨|到貨|發票|下次|剛剛|已經|確認|訂單|五碼|截圖|連結|朋友|不用|不要|取消|多少|什麼|幾|可以|喜歡|漂亮|好看|好吃|送人|禮物/;
+//從對話找商品名稱：要買的、問價的、報價的
+function fresh(raw){const C=new Map(),q=()=>new RegExp(QT,'g'),clean=s=>s.replace(COL,' ').replace(new RegExp('(?:'+SIZ.source+')號?','gi'),' ').replace(q(),' ').replace(LEAD,'').replace(TAIL,'').replace(/\s+/g,''),
+ name=t=>{const c=t.split(/\s+/).filter(Boolean);let f='';for(let i=c.length-1;i>=0;i--){const z=clean(c[i]);if(/味$/.test(z)){f=f||z;continue}if(z&&!/^[\d.]*[a-z]{0,3}$/i.test(z))return z;if(/要|買|訂|留|下單/.test(c[i]))return f}return f},
+ add=(t,w)=>{const z=name(t);if(z.length>1&&z.length<15&&!NOT.test(z)&&/[\u4e00-\u9fffA-Za-z]{2}/.test(z))C.set(z,(C.get(z)||0)+w);return z},R=raw.normalize('NFKC').replace(/\u0001/g,'').split('\n');
+ for(const l of R)for(const s of l.replace(/\d[\d-]{8,}\d/g,' ').replace(/(?:總共|一共|總計|合計|共計|共|含運|運費|郵資|後五碼|末五碼|訂金|定金|尾款)\D{0,4}\d[\d,]*/g,'\n').split(/[,;!?~。、\n]|\s*(?:還有(?=[^嗎貨現]{2,})|然後|順便|跟|和|以及|加上)\s*/)){if(!s.trim())continue;const M=[...s.matchAll(q())],want=/要|買|訂|留|下單/.test(s);
+  let p=0;M.forEach((m,i)=>{const z=add(s.slice(p,m.index),3);p=m.index+m[0].length;if(!z&&!i)add(s.slice(p,M[1]?.index).replace(/(^|[^A-Za-z\d])\d.*$/,'$1'),2)});
+  if(!M.length&&(want||/詢問|想問|請問|[這那]一?[個款件條雙隻組]/.test(s)))add(s.replace(/(^|[^A-Za-z\d])\d.*$/,'$1'),want?2:1);
+  for(const k of s.replace(q(),' ').matchAll(/([^\d]{2,16}?)\s*(\d{2,5})(?!\d)/g))add(k[1],2);
+  const u=s.match(/^(.{2,16}?)(?:還有|有現貨|有貨|多少|怎麼賣|可以[訂買]|嗎|呢)/);if(u&&!M.length)add(u[1],2)}
+ if(!C.size)for(const l of R.slice(0,3))if(!C.size&&!/\d{2}/.test(l))add(l,1);
+ const n=[...C].sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).map(x=>x[0]);return n.filter((x,i)=>!n.some((y,j)=>j<i&&(y.includes(x)||x.includes(y)))).slice(0,8)}
+const D9='一二三四五六七八九',UNUM=new RegExp('(^|[^\\d])([1-9]?\\d)(?=\\s*'+UN+')','g');
+//「10顆130」的 10 是件數不是價格，換成國字才不會混在一起；貼上的文字分不出是誰說的，報價那幾行多半是店家
+const cnum=s=>s.normalize('NFKC').replace(UNUM,(m,p,d)=>+d?p+(+d>9?(+d>19?D9[(d/10|0)-1]:'')+'十':'')+(d%10?D9[d%10-1]:''):m),
+tagged=x=>/\u0001/.test(x)?x:x.split('\n').map(l=>/\d{2}|免運/.test(l)&&!/我要|想要|想買|我想|要買|[轉匯]了|[轉匯]好|五碼/.test(l)&&(!/[?嗎]/.test(l)||/\d{2,}\s*元/.test(l))?'\u0001'+l:l).join('\n');
+function guess(t,P){const o=talk(t,P),L=o.L,a=t.search(/運費|郵資/),b=Math.max(...['共','合計','總計','總金額','='].map(k=>t.lastIndexOf(k)));
+ //說了要買但沒說幾件
+ if(!L.length&&/我要|要了|想買|下單|我買|要訂|想訂/.test(t))L.push({it:P[0],t:'',q:1,p:0,f:['沒說數量，先當 1 件']});
+ if(L.length==1&&!L[0].p){const v=(o.total>0?o.total-(a>-1&&b>a&&o.ship>0?o.ship:0):+(t.match(new RegExp('一'+UN+'\\s*\\$?\\s*(\\d{2,5})'))||[])[1]||0)/L[0].q;if(v>0&&Number.isInteger(v*2)){L[0].p=v;if(o.total>0)L[0].f.push('單價是用總金額算的，請確認')}}
+ //總金額已經對上了，沒價格又沒說數量的那一行是前面隨口問的
+ const k=L.filter(l=>l.p),z=k.reduce((n,l)=>n+l.p*l.q,0);if(k.length&&k.length<L.length&&o.total>0&&[z,z+Math.max(0,o.ship)].includes(o.total)&&L.every(l=>l.p||l.f.some(f=>/沒說數量/.test(f))))o.L=k;
+ if(!o.ship&&o.total>0&&/運費|郵資/.test(t)&&o.L.every(l=>l.p)){const d=o.total-z;if(d>0&&d<=200)o.ship=d}
+ const m=o.L;o.z=!m.length?-99:(o.sure?20:0)+(m.every(l=>l.p)?10:0)-m.length;return o}
 //對話完
 //反推：先找總金額，再找加起來剛好的組合
 function spot(s,items){const x=s.toLowerCase(),o=[];for(const i of items){const n=i.n.toLowerCase().replace(/\s/g,'');let b='';for(let a=0;a<n.length;a++)for(let e=a+Math.max(2,b.length+1);e<=n.length;e++)if(x.includes(n.slice(a,e)))b=n.slice(a,e);if(b)o.push({i,k:b,l:b.length})}
@@ -229,11 +257,11 @@ function spot(s,items){const x=s.toLowerCase(),o=[];for(const i of items){const 
 const SPC=new RegExp('((?:'+COL.source+')?)\\s*(?:的)?\\s*((?:'+SIZ.source+')?)','gi');
 function specs(s){const o=[];for(const m of s.matchAll(COL))o.push({at:m.index,end:m.index+m[0].length,c:m[0]});for(const m of s.matchAll(/([黑白灰米紅藍綠粉紫黃棕杏駝橘])(?=\s*\d(?!\d))/g))if(!o.some(z=>m.index>=z.at&&m.index<z.end))o.push({at:m.index,end:m.index+1,c:m[0]});for(const m of s.matchAll(SIZ))if(m[0].length>1||/^(?:$|[\s\d.,!?~、，*xX+]|[號的一兩二三四五六七八九十黑白灰米紅藍綠粉紫黃棕杏駝橘深淺焦卡還有嗎呢就可以好跟和多少會各剩給])/.test(s.slice(m.index+m[0].length)))o.push({at:m.index,end:m.index+m[0].length,z:m[0].toUpperCase().replace(/號$/,'')});for(const m of s.matchAll(/[一兩二三四五\d]\s*([黑白灰米紅藍綠粉紫黃棕杏駝橘])(?![\u4e00-\u9fff]*色)/g)){const a=m.index+m[0].length-1;if(!o.some(z=>a>=z.at&&a<z.end))o.push({at:a,end:a+1,c:m[1]})}o.sort((a,b)=>a.at-b.at);
  const r=[];for(const t of o){const l=r.at(-1);if(l&&/^[\s的有還]{0,3}$/.test(s.slice(l.end,t.at))&&!(l.c&&t.c)&&!(l.z&&t.z)){l.c??=t.c;l.z??=t.z;l.end=t.end}else r.push({...t})}return r.map(t=>({at:t.at,end:t.end,c:t.c||'',z:t.z||'',t:[t.c,t.z].filter(Boolean).join(' ')}))}
-function solve(raw,items){const M=new Map(),T=[],ships=[],any=[];let ctx=null,said='',free=false,inc=false,order=0;
+function solve(raw,items){const SHOE=/鞋|靴|拖|襪/.test(raw);const M=new Map(),T=[],ships=[],any=[];let ctx=null,said='',free=false,inc=false,order=0;
  const g=(k,n)=>M.get(k)||M.set(k,{k,it:k=='new'?null:items.find(i=>i.id==k),nm:n||'',q:[],p:[],b:[],sp:[],pr:[],want:0,ask:0,shop:0,off:false}).get(k);
  for(let s of raw.normalize('NFKC').split('\n')){const me=s[0]=='\u0001';s=s.replace(/\u0001/g,'').trim();order++;
   if(!s||/^(上午|下午|AM|PM)?\s*\d{1,2}:\d{2}\s*(AM|PM)?$/i.test(s)||/^(已讀|已傳送|你已傳送|Seen)/i.test(s)||/[縣市區鄉鎮].*(路|街|大道|巷).*\d+\s*號|門市|店號/.test(s))continue;
-  s=s.replace(/(?:\+?886[- ]?|0)9\d{2}[- ]?\d{3}[- ]?\d{3}|\d[\d-]{8,}\d|[末後]\s*[五5]\s*碼\D{0,4}\d{0,5}|\d{1,2}[\/月]\d{1,2}日?|\d{1,2}:\d{2}|7-?11|滿\s*\d+\s*元?\s*\S?(?:免運|折|送|打)|\d+\s*折|(?:訂金|定金|尾款)\s*\d+(?!\s*\+)|925\s*純?銀|\d+\s*(?:天|分鐘?|點|號|歲|年|月|小時)(?!碼)/g,' ').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
+  s=s.replace(/(?:\+?886[- ]?|0)9\d{2}[- ]?\d{3}[- ]?\d{3}|\d[\d-]{8,}\d|[末後]\s*[五5]\s*碼\D{0,4}\d{0,5}|\d{1,2}[\/月]\d{1,2}日?|\d{1,2}:\d{2}|7-?11|滿\s*\d+\s*元?\s*\S?(?:免運|折|送|打)|\d+\s*折|(?:訂金|定金|尾款)\s*\d+(?!\s*\+)|925\s*純?銀|\d+\s*(?:天|分鐘?|點|號|歲|年|月|小時)(?!碼)/g,m=>SHOE&&/^(?:2[2-9]|3\d|4[0-6])號$/.test(m)?m:' ').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
   if(me)said+=s;if(/免運/.test(s))free=true;if(/含運/.test(s))inc=true;
   const NO=/不要|不用|不買|退掉|取消|先不|算了|考慮|想想|下次/,OKN=/不要改|不用(?:包|袋|發票|收據|急|客氣|加錢)|不要(?:包|袋|發票)/,sg=s.split(/[\s,，。!！~～]+/).filter(Boolean),ng=me?[]:sg.filter(x=>NO.test(x)&&!OKN.test(x));
   if(ng.length){for(const x of ng){const v=spot(x,items).map(m=>m.i.id),Z=specs(x);if(Z.length&&!v.length){const e=ctx&&g(ctx);if(e){const f=y=>!y.t.replace(/色/g,'').includes(Z[0].t.replace(/色/g,''));e.sp=e.sp.filter(f);if(e.pr.length>1){e.pr=e.pr.filter(f);e.q=[{n:e.pr.reduce((a,b)=>a+b.n,0)||1,c:0}]}}continue}if(!v.length&&/[買要].{0,4}[件條個]/.test(x))continue;for(const k of v.length?v:ctx?[ctx]:[])g(k).off=true;if(/算了|考慮|想想|下次/.test(x)&&!v.length)for(const e of M.values())e.off=true}s=sg.filter(x=>!ng.includes(x)).join(' ');if(!s)continue}
@@ -275,8 +303,15 @@ function solve(raw,items){const M=new Map(),T=[],ships=[],any=[];let ctx=null,sa
   if(e.pr.length>1&&e.pr.reduce((a,b)=>a+b.n,0)==o.q){for(const z of e.pr)L.push({...base,t:/[A-Z]/.test(z.t)?z.t:[z.t,e.sp.filter(z=>z.z).at(-1)?.z].filter(Boolean).join(' '),q:z.n,f});return}
   if(e.set?.length==o.q&&o.q>1){for(const t of e.set)L.push({...base,t:/[A-Z]/.test(t)?t:[t,e.sp.filter(z=>z.z&&!z.c).at(-1)?.z].filter(Boolean).join(' '),q:1,f});return}
   const c=e.sp.filter(z=>z.c).at(-1),z=e.sp.filter(z=>z.z).at(-1);if(e.sp.length&&new Set(e.sp.map(x=>x.c).filter(Boolean)).size>1&&o.q>1)f.push('提到不只一個顏色，請確認');if(c?.g)f.push('規格是猜的');L.push({...base,t:[c?.c||e.pr[0]?.t||'',z?.z||''].filter(Boolean).join(' '),q:o.q,f})});
- return{L,total:B.t,ship:B.ship,c:B.c,sure:!L.some(l=>l.f.some(x=>/但金額是/.test(x)))&&(B.c<4||B.a.some(o=>o.dv))&&!(R&&R.c-B.c<.35)}}
-const read=(raw,items)=>{const r=talk(raw,items),v=solve(raw,items);if(!v)return{...r,sure:false};return{...r,L:v.L,total:v.total,ship:v.ship,sure:v.sure,W:r.W.filter(w=>!/沒有放進訂單|出現兩次/.test(w))}};
+ const xs=!B.ship&&sh>0&&!free&&!inc&&B.t&&Math.abs(L.reduce((n,l)=>n+l.p*l.q,0)-B.t)<.02?sh:0;return{L,total:B.t&&B.t+xs,ship:B.ship||xs,c:B.c,sure:!L.some(l=>l.f.some(x=>/但金額是/.test(x)))&&(B.c<4||B.a.some(o=>o.dv))&&!(R&&R.c-B.c<.35)}}
+const read=(raw,items)=>{raw=raw.replace(/((?:iphone|ipad|galaxy|pixel|airpods)\s*)\d+(?:\s*(?:pro|max|plus|mini))*/gi,' ').replace(/((?:運費|郵資)[^\d\n]{0,6}\n\u0001?[^\d\n]{0,4})(\d{2,3})(?!\d)/g,(m,a,b)=>+b>200?m:a+'運費'+b);
+ const mk=(r,v)=>v?{...r,L:v.L,total:v.total,ship:v.ship,sure:v.sure,W:r.W.filter(w=>!/沒有放進訂單|出現兩次/.test(w))}:{...r,sure:false},r=talk(raw,items),v=solve(raw,items);if((v||r).L.some(l=>l.it))return mk(r,v);
+ {const l=v?.L.length==1&&v.total&&v.L[0];if(l?.p){const n=l.nm.replace(LEAD,'').replace(TAIL,'');if(n.length>1&&!NOT.test(n)){l.nm=n;return mk(r,v)}}}
+ //清單上沒有的商品：先從對話找出名稱，當成暫時的商品，再用同一套算法
+ const x=cnum(raw),P=fresh(raw).map((n,i)=>({id:'~'+i,n,c:{}}));if(!P.length)return mk(r,v);
+ const nums=(x.match(/\d{2,5}/g)||[]).map(Number),named=o=>{for(const l of o.L){if(!o.total&&l.q>1&&l.p/l.q!=o.ship&&nums.includes(l.p/l.q))l.p/=l.q;if(l.it){l.nm=l.it.n;l.it=null}if(l.t&&l.nm.includes(l.t))l.t='';l.f=[...new Set([...l.f.filter(f=>!/商品是猜的|也可能是|^找不到這個商品|^新的商品/.test(f)&&!(l.p&&f=='沒看到價格')),'新的商品，存了以後會加進商品裡'])]}o.W=(o.W||r.W).filter(w=>!/^對話有提到/.test(w));return o},V=[...new Set([tagged(x),x])];
+ const good=V.map(t=>solve(t,P)).filter(o=>o?.L.length&&o.L.every(l=>l.it&&l.p)).sort((a,b)=>a.c-b.c)[0],g=V.map(t=>guess(t,P)).sort((a,b)=>b.z-a.z)[0];
+ const gp=g.L.length&&g.L.every(l=>l.p);if(good&&(good.total||!gp||!g.sure))return mk({...r,W:[]},named(good));return g.L.length?{...named(g),sure:false}:mk(r,v)};
 //反推完
 //截圖
 function segment(im){const f=Math.min(1,1200/im.width,Math.sqrt(15e6/(im.width*im.height))),W=Math.round(im.width*f),H=Math.round(im.height*f),k=Math.max(1,Math.round(W/200)),w=Math.floor(W/k),h=Math.floor(H/k),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);const D=g.getImageData(0,0,W,H).data,hs=new Map();
@@ -292,7 +327,7 @@ function crop({D,W},r){const{w,h}=r,L=new Float32Array(w*h),rad=Math.min(h/2,W*.
  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),I=g.createImageData(w,h);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const ex=Math.max(rad-x,x-(w-1-rad),0),ey=Math.max(rad-y,y-(h-1-rad),0),out=ex*ex+ey*ey>(rad-5)**2||y<6||y>h-7||x<W*.012||x>w-W*.012,d=out?0:Math.abs(L[y*w+x]-m*y-b),i=(y*w+x)*4;I.data[i]=I.data[i+1]=I.data[i+2]=255-Math.min(255,Math.max(0,d-14)*1.8);I.data[i+3]=255}g.putImageData(I,0,0);
  const s=840/W,p=20,e=document.createElement('canvas');e.width=Math.round(w*s)+p*2;e.height=Math.round(h*s)+p*2;const G=e.getContext('2d');G.fillStyle='#fff';G.fillRect(0,0,e.width,e.height);G.imageSmoothingQuality='high';G.drawImage(c,p,p,e.width-p*2,e.height-p*2);return e}
-const tidy=s=>s.replace(/(?<=[^\x00-\x7f]) +| +(?=[^\x00-\x7f])/g,'').replace(/(?<=[\u4e00-\u9fff])[|｜l](?=[\u4e00-\u9fff\s]|$)/g,'L').replace(/ +(?=[,.])/g,'').trim();
+const tidy=s=>s.replace(/([^\x00-\x7f]) +/g,'$1').replace(/ +(?=[^\x00-\x7f])/g,'').replace(/([\u4e00-\u9fff])[|｜l](?=[\u4e00-\u9fff\s]|$)/g,'$1L').replace(/ +(?=[,.])/g,'').trim();
 async function bubbles(im,w){const o=segment(im),out=[];await w.setParameters({tessedit_pageseg_mode:'6'});
  for(const r of o.R){const e=crop(o,r),{data}=await w.recognize(e);let t='',c=0,n=0;for(const l of data.lines){const s=tidy(l.text);if(!s||l.confidence<40)continue;t+=s+(r.w>o.W*.58&&l.bbox.x1>e.width*.84?'':'\n');c+=l.confidence;n++}if(n)out.push({t:t.trim(),c:c/n,me:o.W-r.x-r.w<r.x})}return out}
 //截圖完
