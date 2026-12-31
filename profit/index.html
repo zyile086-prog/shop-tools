@@ -167,7 +167,7 @@ const qty=(id,k)=>{const f=iso(29);return sum(S.sales.filter(s=>!s.w&&s.i==id&&s
 //資料
 let S,old=null,timer,R=0;const LS='lirunben2',top1=self===top;
 const base=()=>({plan:'1',coin:false,pack:8,sm:0,sd:60,ads:1500});
-function demo(){const items=[['冬季針織外套',420,7.1,{s:890,d:850},[14,0,6]],['格紋圍巾',180,7.1,{s:299,m:280},[22,9,0]],['手工耳環',55,8,{s:129,m:120,d:120},[31,12,8]],['帆布托特包',210,8,{s:290},[18,0,0]],['羊毛襪三入',130,7.1,{s:159},[26,0,0]],['玻璃馬克杯',165,8,{s:199,d:199},[11,0,4]]],sales=[];let z=7;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;
+function demo(){const items=[['冬季針織外套',420,7.1,{s:890,d:850},[14,0,6]],['格紋圍巾',180,8,{s:299,m:280},[22,9,0]],['手工耳環',55,6.6,{s:129,m:120,d:120},[31,12,8]],['帆布托特包',210,8,{s:290},[18,0,0]],['羊毛襪三入',130,7.1,{s:159},[26,0,0]],['玻璃馬克杯',165,8,{s:199,d:199},[11,0,4]]],sales=[];let z=7;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;
  items.forEach((x,i)=>K.forEach((k,j)=>{for(const[o,f]of[[0,1],[30,.82]])for(let n=0;n<Math.round(x[4][j]*f);n++)sales.push({d:iso(o+Math.floor(rnd()*30)),i:i+1,k,p:x[3][k],q:1})}));sales.push({d:iso(),i:1,k:'s',p:890,q:1},{d:iso(),i:3,k:'s',p:129,q:2},{d:iso(1),i:2,k:'s',p:299,q:1},{d:iso(6),i:1,k:'d',p:850,q:1,o:'c1',t:'黑色 M',b:'小魚',w:1,sh:60,fs:1},{d:iso(2),i:3,k:'d',p:120,q:2,o:'c2',t:'銀色',b:'mia',w:1},{d:iso(2),i:6,k:'d',p:199,q:1,o:'c2',b:'mia',w:1,fs:1},{d:iso(),i:1,k:'d',p:850,q:1,o:'c3',t:'米色 L',b:'阿豪',w:1});
  return{v:2,demo:true,items:items.map(([n,cost,rate,c],i)=>({id:i+1,n,cost,rate,c})),sales,set:base(),nx:100,view:'home',per:30,ch:'s',q:'',f:'all',lim:60,err:''}}
 const blank=()=>({...demo(),demo:false,items:[],sales:[],set:{...base(),pack:0,sd:0,ads:0}});
